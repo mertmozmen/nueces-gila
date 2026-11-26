@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nueces–Gila Harekâtı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE   work: kurmay harekât emri, kuru ve kesin, simülasyon kayıtlarına dayalı
+   IDEA    topoğrafik pafta üstünde asetat kaplama: mavi dost, kırmızı düşman, yeşil çift taraflı kalem (NATO sembolojisi)
+   PICTURE ana harekât haritası: arazi, nehirler, yollar, ABD üsleri, eksenler, faz hatları; dört görünüm, katman düğmeleri
+   COLOUR  harita kâğıdı beyazı, deniz mavisi, kontur kahvesi; dost mavi, düşman kırmızı, çift taraflı yeşil
+   TYPE    Barlow Condensed başlık ve harita etiketi + Barlow metin
+   LAYOUT  üstte başlık + komutan niyeti + dört rakam; altında tam genişlik harita; telefonda başlık, harita, kontroller */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf6,#0e171c);
+--panel:light-dark(#f1efe5,#14212a);
+--ink:light-dark(#13212b,#e6edf0);
+--muted:light-dark(#566470,#9db0ba);
+--rule:light-dark(#d9d4c4,#2a3b44);
+--sea:light-dark(#a9d1e3,#071d28);
+--land:light-dark(#f7f4ea,#18262d);
+--coast:light-dark(#5f8798,#4f7889);
+--contour:light-dark(#a8551b,#d6904f);
+--river:light-dark(#2a7fb4,#4ba6da);
+--road:light-dark(#3a3a3a,#c9cfd2);
+--fr:light-dark(#1d5fd1,#62a0ff);
+--frs:light-dark(#8fb0e8,#3a64a8);
+--frt:light-dark(#d4e1f6,#22385a);
+--ho:light-dark(#cf1f2b,#ff6268);
+--hot:light-dark(#f8e6e2,#36242a);
+--ne:light-dark(#1d8a45,#4cc77d);
+--net:light-dark(#d6ecd6,#1a3827);
+--am:light-dark(#b97a00,#f0b43c);
+--amt:light-dark(#f6ecd2,#3a3220);
+--oth:light-dark(#f1eee5,#1f2e36);
+--grat:light-dark(rgba(20,40,60,.08),rgba(200,220,230,.07));
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5vw,54px);font-weight:700}
+h2{font-size:clamp(28px,3.2vw,38px);font-weight:700;margin-bottom:14px}
+h3{font-size:21px;font-weight:600;margin:0 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.intent{font-size:17.5px;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.figs div{background:var(--bg);padding:12px 14px}
+.figs b{display:block;font:700 clamp(28px,3.4vw,38px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:var(--muted)}
+.figs .r b{color:var(--ho)}.figs .f b{color:var(--fr)}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);background:var(--bg);border-block:1px solid var(--rule);z-index:5}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font:600 15px "Barlow Condensed",sans-serif;padding:8px 12px;border-radius:4px}
+nav.scroll a:hover{background:var(--panel)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 12px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>span{font-size:14px;color:var(--muted);margin-right:2px}
+button{font:600 15px "Barlow Condensed",sans-serif;min-height:40px;padding:0 13px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:5px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible{outline:2px solid var(--fr);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.theater{height:clamp(440px,56vw,720px);background:var(--sea);border-block:1px solid var(--rule)}
+.world{height:auto;min-height:0;aspect-ratio:2/1.06}
+.car{height:clamp(420px,48vw,560px)}
+.sam{height:clamp(560px,62vw,720px)}
+.sas{height:300px}
+.boxed{border:1px solid var(--rule);background:var(--sea)}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.off-an #tAnn{display:none}
+#mTheater svg{touch-action:none}
+.mode-draw svg{cursor:crosshair}
+.zbtn{position:absolute;top:10px;right:max(10px,4vw);display:flex;gap:6px;z-index:2}
+.zbtn button{min-width:44px;min-height:44px;background:var(--bg);font-size:20px}
+.zbtn button#zreset{font-size:15px}
+.sw{width:40px;padding:0;background:var(--c)!important;border-color:var(--rule)!important}
+.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.tin{position:absolute;z-index:3;font:600 16px Barlow,sans-serif;padding:6px 8px;border:2px solid var(--fr);border-radius:4px;background:var(--bg);color:var(--ink);width:190px}
+.imp{display:grid;gap:8px;margin:0 0 12px;max-width:640px}
+.imp[hidden],.tin[hidden]{display:none}
+.imp textarea{width:100%;font:14px/1.4 Barlow,sans-serif;padding:8px;border:1.5px solid var(--rule);border-radius:5px;background:var(--bg);color:var(--ink)}
+.ahalo{fill:none;stroke:var(--bg);opacity:.85;stroke-linecap:round;stroke-linejoin:round}
+.hit{fill:none;stroke:transparent;stroke-width:18;pointer-events:none}
+.an{pointer-events:none}
+.mode-erase .an{pointer-events:visiblePainted;cursor:pointer}
+.mode-erase .an .hit{pointer-events:stroke}
+.atx{font:700 17px "Barlow Condensed",sans-serif}
+.off-ter .L-ter,.off-riv .L-riv,.off-rd .L-rd,.off-us .L-us,.off-ax .L-ax,.off-pl .L-pl{display:none}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;margin-top:20px}
+.legend ul{list-style:none;padding:0;margin:0}
+.legend li{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15px;border-bottom:1px solid var(--rule)}
+.legend li svg{flex:none;margin-top:3px}
+.legend b{font-family:"Barlow Condensed",sans-serif;font-size:16px;color:var(--fr)}
+.g2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3.5vw,44px);align-items:start}
+.g2r{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3.5vw,44px);align-items:start}
+.blocs{list-style:none;padding:0;margin:0}
+.blocs li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.blocs i{width:16px;height:16px;border-radius:3px;margin-top:3px;border:1.5px solid var(--rule)}
+.blocs b{font-family:"Barlow Condensed",sans-serif;font-size:17px}
+ul.facts{margin:0;padding-left:1.1em}
+ul.facts li{margin-bottom:8px}
+.note{border-left:3px solid var(--ho);padding:10px 14px;background:var(--bg);margin-top:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font:600 15px "Barlow Condensed",sans-serif;color:var(--muted);border-bottom:1.5px solid var(--ink);padding:8px}
+td{border-bottom:1px solid var(--rule);padding:10px 8px;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td b{font-family:"Barlow Condensed",sans-serif;font-size:17px}
+.ref{font-size:13px;color:var(--muted);white-space:nowrap}
+.tag{display:inline-block;font:600 13.5px "Barlow Condensed",sans-serif;padding:1px 8px;border-radius:3px;white-space:nowrap;border:1.5px solid}
+.t-h{color:var(--ho);border-color:var(--ho)}.t-m{color:var(--am);border-color:var(--am)}.t-l{color:var(--ne);border-color:var(--ne)}.t-f{color:var(--bg);background:var(--fr);border-color:var(--fr)}
+.phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:24px}
+.ph{background:var(--bg);padding:14px 16px}
+.ph h3{margin-bottom:2px}
+.ph .when{font:600 15px "Barlow Condensed",sans-serif;color:var(--fr);margin-bottom:8px}
+.ph ul{margin:0;padding-left:1.05em;font-size:15px}
+.ph li{margin-bottom:6px}
+.ph.cond{background:var(--panel)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.5vw,44px)}
+.cols ul{padding-left:1.1em;margin:0}
+.cols li{margin-bottom:9px}
+dl.br2{margin:0}
+dl.br2 dt{font:600 17px "Barlow Condensed",sans-serif;margin-top:10px}
+dl.br2 dd{margin:2px 0 0;font-size:15.5px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin:0 0 22px;padding:0;list-style:none}
+.rules li{background:var(--bg);border:1px solid var(--rule);padding:12px 14px;font-size:15px}
+.rules b{display:block;font:700 17px "Barlow Condensed",sans-serif}
+.dirs{display:grid;gap:18px}
+.dir{background:var(--bg);border:1px solid var(--rule)}
+.dir header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.dir h3{margin:0}
+.dir pre{margin:0;border:0;background:none;padding:14px 16px;font:15px/1.6 Barlow,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmsg{font-size:14px;color:var(--muted)}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.tl>div{background:var(--bg);padding:14px 16px}
+.tl h3 b{font-size:30px;margin-right:8px}
+.tl ol{margin:6px 0 0;padding-left:1.25em}
+.tl li{margin-bottom:10px;font-size:15.5px}
+.tl a{color:var(--ink);font-weight:600}
+.who{display:block;font-size:14px;color:var(--muted)}
+.c11 h3 b{color:var(--ne)}.c12 h3 b{color:var(--ho)}.c13 h3 b{color:var(--am)}
+.dn{display:grid;grid-template-columns:11em minmax(0,1fr);margin:0;padding:6px 16px 14px}
+.dn dt{font:600 15px "Barlow Condensed",sans-serif;color:var(--muted);padding:7px 0;border-top:1px solid var(--rule)}
+.dn dd{margin:0;padding:7px 0;border-top:1px solid var(--rule);font-size:15.5px}
+footer{font-size:14px;color:var(--muted)}
+svg text{font-family:Barlow,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round;fill:var(--ink)}
+.sea{fill:var(--sea)}
+.grat{fill:none;stroke:var(--grat);stroke-width:1}
+.cty{stroke:none}
+.k-co{fill:var(--frs)}.k-co2{fill:var(--frt)}.k-us{fill:var(--hot)}.k-nag{fill:url(#hR)}.k-ne{fill:var(--net)}.k-sim{fill:var(--amt)}.k-ot{fill:var(--oth)}.k-al{fill:url(#hR)}
+.bord{fill:none;stroke:var(--coast);stroke-width:.8;stroke-linejoin:round}
+.coast{fill:none;stroke:var(--coast);stroke-width:.9;stroke-linejoin:round}
+.bmx{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.st{fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:3 3;opacity:.75}
+.zb{fill:var(--contour);opacity:.06}
+.z-m{fill:url(#pM)}.z-d{fill:url(#pD)}.z-p{fill:url(#pP)}.z-l{fill:url(#pL)}
+.ins{fill:url(#hB);stroke:var(--fr);stroke-width:1.2;stroke-dasharray:2 4}
+.pm{fill:none;stroke:var(--contour);stroke-width:1.2;opacity:.7}
+.pd{fill:var(--contour);opacity:.45}
+.pp{stroke:var(--contour);stroke-width:1;opacity:.38}
+.pl2{stroke:var(--ne);stroke-width:1.3;opacity:.45}
+.hrb{fill:var(--oth)}.hrl{stroke:var(--ho);stroke-width:1.6;opacity:.4}
+.hbl{stroke:var(--fr);stroke-width:1.2;opacity:.35}
+.riv{fill:none;stroke:var(--river);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rd{fill:none;stroke:var(--road);stroke-width:1.3;stroke-dasharray:7 3;opacity:.7}
+.pl{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-dasharray:11 5}
+.obs{stroke:var(--fr);stroke-width:1.6}
+.bal{fill:none;stroke:var(--contour);stroke-width:2.4;stroke-dasharray:1 5;stroke-linecap:round}
+.dot{fill:var(--ink)}
+.dia{fill:var(--hot);stroke:var(--ho);stroke-width:1.8}
+.gdi{fill:var(--net);stroke:var(--ne);stroke-width:1.8}
+.adi{fill:var(--amt);stroke:var(--am);stroke-width:1.8}
+.unit rect{fill:var(--frt);stroke:var(--fr);stroke-width:1.8}
+.unit line{stroke:var(--fr);stroke-width:1.4}
+.star{fill:var(--fr)}
+.ax path{stroke:var(--fr);fill:none}.ax .hd{fill:var(--fr);stroke:none}
+.hx path{stroke:var(--ho);fill:none}.hx .hd{fill:var(--ho);stroke:none}
+.gx path{stroke:var(--ne);fill:none}.gx .hd{fill:var(--ne);stroke:none}
+.ul{stroke:var(--bg)!important;opacity:.85}
+.dline{fill:none;stroke:var(--fr);stroke-width:4.5;stroke-linecap:round}
+.ring{fill:var(--fr);fill-opacity:.08;stroke:var(--fr);stroke-width:1.4;stroke-dasharray:5 4}
+.ringh{fill:none;stroke:var(--ho);stroke-width:1.6;stroke-dasharray:4 4}
+.box{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:6 4}
+.cor circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}
+.cor text{font:700 13px "Barlow Condensed",sans-serif;stroke-width:0}
+.obj circle{fill:var(--fr);stroke:var(--bg);stroke-width:1.5}
+.obj text{font:700 13px "Barlow Condensed",sans-serif;fill:#fff;stroke-width:0}
+.lb{font-size:13.5px;font-weight:500}
+.tr{font-size:13px;font-style:italic;fill:var(--contour)}
+.cn{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.06em;fill:var(--muted)}
+.al{font:700 15px "Barlow Condensed",sans-serif;fill:var(--fr)}
+.hl{font:600 14px "Barlow Condensed",sans-serif;fill:var(--ho)}
+.gl{font:600 14px "Barlow Condensed",sans-serif;fill:var(--ne)}
+.aml{font:600 14px "Barlow Condensed",sans-serif;fill:var(--am)}
+.pll{font:700 14px "Barlow Condensed",sans-serif}
+.sl{font-size:13.5px;font-style:italic;fill:var(--river)}
+.sh rect{fill:var(--bg);stroke:var(--road);stroke-width:1.2}
+.sh text{font:700 13px "Barlow Condensed",sans-serif;stroke-width:0}
+.err{font-size:15px;fill:var(--muted)}
+@media(min-width:900px){.phases{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.top,.g2,.g2r{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr)}.legend{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.legend,.cols,.phases,.tl{grid-template-columns:minmax(0,1fr)}.dn{grid-template-columns:minmax(0,1fr)}.dn dd{border-top:0;padding-top:0}
+table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.2em;margin-inline-start:-7.6em;color:var(--muted);font-size:13px}.stack td:empty{display:none}.stack td.n{text-align:start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" width="0" height="0"><defs>
+<pattern id="pM" width="16" height="12" patternUnits="userSpaceOnUse"><path class="pm" d="M2 10 L8 3 L14 10"/></pattern>
+<pattern id="pD" width="10" height="10" patternUnits="userSpaceOnUse"><circle class="pd" cx="2.5" cy="2.5" r="1.1"/><circle class="pd" cx="7.5" cy="7.5" r=".9"/></pattern>
+<pattern id="pP" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="pp" x1="0" y1="0" x2="0" y2="7"/></pattern>
+<pattern id="pL" width="14" height="8" patternUnits="userSpaceOnUse"><line class="pl2" x1="2" y1="4" x2="8" y2="4"/></pattern>
+<pattern id="hR" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hrb" width="7" height="7"/><line class="hrl" x1="0" y1="0" x2="0" y2="7"/></pattern>
+<pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line class="hbl" x1="0" y1="0" x2="0" y2="8"/></pattern>
+</defs></svg>
+
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>Nueces–Gila Harekâtı</h1>
+   <p class="intent">Simülasyon tarihi 5 Aralık 2042. ABD; İngiltere, Almanya, Fransa, İtalya ve İran'ı saldırmazlık paktlarıyla savaşın dışına çekti. Ayrıca 150 F-35, 500 Abrams, yaklaşık 500 Apache ve 15 destroyer üretimine başladı. Bu yüzden zaman bizim aleyhimize. Plan, yeni ABD üretimi sahaya inmeden ilk 96 saatte 1848–1854 öncesi Meksika toprağının savunulabilir parçasını, Nueces ve Gila nehirlerine kadar almayı, orada tutunmayı ve G+21'de pazarlık masasına oturmayı hedefliyor.</p>
+   <p class="small muted">Koalisyon: El-Mustafa İttifakı (Meksika, Pakistan, Afganistan) ve Brezilya hariç 18 ülkelik Latin Amerika Savunma ve Lojistik İşbirliği Anlaşması. Dayanak: kriz grubundaki 363 direktif ve Meksika grubundaki 45 belge.</p>
+  </div>
+  <div class="figs">
+   <div class="f"><b>96 saat</b><span>Nueces–Gila hattına varış süresi</span></div>
+   <div><b>122</b><span>Meksika'nın onaylı tankı; ABD'nin yeni siparişi 500 Abrams</span></div>
+   <div class="r"><b>0</b><span>Meksika'nın hava savunma bataryası: en kritik açık</span></div>
+   <div class="r"><b>12.00</b><span>Yarın savaş direktiflerinin son saati</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Bölümler">
+ <a href="#harita">Harita</a><a href="#yarin">Yarın</a><a href="#durum">Durum</a><a href="#envanter">Envanter</a><a href="#koridorlar">Koridorlar</a><a href="#icra">İcra</a><a href="#kuvvet">Kuvvetler</a><a href="#deniz">Deniz ve hava</a><a href="#savunma">Savunma</a><a href="#riskler">Riskler</a><a href="#direktifler">Direktifler</a><a href="#kaynak">Kaynak</a>
+</nav>
+
+<section id="harita" class="band" style="padding-bottom:16px">
+ <div class="wrap">
+  <h2>Harekât alanı: Fort Bliss ile Fort Hood'un arasından geçiyoruz</h2>
+  <div class="ctl">
+   <div class="grp" id="views"><span>Görünüm</span>
+    <button data-v="all" aria-pressed="true">Tüm cephe</button><button data-v="west" aria-pressed="false">Batı</button><button data-v="center" aria-pressed="false">Orta</button><button data-v="east" aria-pressed="false">Doğu (ana taarruz)</button>
+   </div>
+   <div class="grp" id="layers"><span>Katmanlar</span>
+    <button data-l="ter" aria-pressed="true">Arazi</button><button data-l="riv" aria-pressed="true">Nehirler</button><button data-l="rd" aria-pressed="true">Yollar</button><button data-l="us" aria-pressed="true">ABD</button><button data-l="ax" aria-pressed="true">Taarruz</button><button data-l="pl" aria-pressed="true">Faz hatları</button><button data-l="an" aria-pressed="true">Çizimler</button>
+   </div>
+  </div>
+  <div class="ctl" id="drawbar">
+   <div class="grp" id="tools"><span>Çizim</span>
+    <button data-t="pan" aria-pressed="true">Gezin</button><button data-t="arrow" aria-pressed="false">Ok</button><button data-t="line" aria-pressed="false">Çizgi</button><button data-t="area" aria-pressed="false">Alan</button><button data-t="text" aria-pressed="false">Metin</button><button data-t="mark" aria-pressed="false">İşaret</button><button data-t="erase" aria-pressed="false">Silgi</button>
+   </div>
+   <div class="grp" id="colors"><span>Renk</span>
+    <button class="sw" data-c="fr" aria-pressed="true" aria-label="Mavi, dost" style="--c:var(--fr)"></button><button class="sw" data-c="ho" aria-pressed="false" aria-label="Kırmızı, düşman" style="--c:var(--ho)"></button><button class="sw" data-c="ne" aria-pressed="false" aria-label="Yeşil" style="--c:var(--ne)"></button><button class="sw" data-c="am" aria-pressed="false" aria-label="Turuncu" style="--c:var(--am)"></button><button class="sw" data-c="ink" aria-pressed="false" aria-label="Siyah" style="--c:var(--ink)"></button>
+   </div>
+   <div class="grp" id="widths"><span>Kalınlık</span>
+    <button data-w="3" aria-pressed="false">İnce</button><button data-w="5" aria-pressed="true">Orta</button><button data-w="8" aria-pressed="false">Kalın</button><button id="dashB" aria-pressed="false">Kesikli</button>
+   </div>
+   <div class="grp"><button id="undoB">Geri al</button><button id="clearB">Temizle</button><button id="expB">Çizimleri kopyala</button><button id="impB">Yapıştır</button><span id="annCount" class="small muted">Çizim yok</span></div>
+  </div>
+  <p id="hint" class="small muted" style="margin:0 0 8px"></p>
+  <div id="impP" class="imp" hidden><label for="impT" class="small">Arkadaşının kopyaladığı çizim metnini buraya yapıştır:</label><textarea id="impT" rows="3"></textarea><div class="grp"><button id="impGo">Çizimleri ekle</button><span id="impMsg" class="small muted" aria-live="polite"></span></div></div>
+ </div>
+</section>
+<div class="fig theater" id="mTheater" aria-label="ABD-Meksika sınır bölgesi harekât haritası; üzerine çizim yapılabilir"><svg></svg><div class="zbtn"><button id="zin" aria-label="Yakınlaştır">+</button><button id="zout" aria-label="Uzaklaştır">−</button><button id="zreset">Sıfırla</button></div><input id="tinput" class="tin" type="text" maxlength="80" placeholder="Yaz, Enter" hidden></div>
+<section class="band" style="padding-top:8px">
+ <div class="wrap legend">
+  <div>
+   <h3>Eksenler</h3>
+   <ul>
+    <li><span><b>ÁGUILA</b> ana taarruz. 122 tankın tamamı burada: Nuevo Laredo ve Piedras Negras'tan I-35 boyunca Cotulla'daki Nueces köprüsüne (H1).</span></li>
+    <li><span><b>JAGUAR</b> Matamoros ve Reynosa'dan US-77 ile Kingsville ve Corpus Christi limanına (H2). Muz Kalkanı birlikleriyle.</span></li>
+    <li><span><b>CÓNDOR</b> Nogales'ten Tucson'a, Agua Prieta'dan Benson'da I-10'a (H3).</span></li>
+    <li><span><b>COYOTE</b> San Luis Río Colorado'dan Yuma ve Colorado köprülerine (H4).</span></li>
+    <li><span><b>PUMA</b> baskın: Ojinaga, Presidio, Marfa üzerinden Van Horn'da I-10 ve demiryolunu keser (H5).</span></li>
+    <li><span><b>ESPEJO</b> Tijuana'da aldatma; El Paso'da tespit. İkisi de ABD'nin en güçlü birliklerini yerinde tutar.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>Semboller</h3>
+   <ul>
+    <li><svg width="36" height="16"><rect x="4" y="2" width="22" height="13" fill="var(--frt)" stroke="var(--fr)" stroke-width="1.8"/><line x1="4" y1="2" x2="26" y2="15" stroke="var(--fr)" stroke-width="1.4"/><line x1="26" y1="2" x2="4" y2="15" stroke="var(--fr)" stroke-width="1.4"/></svg>Dost birlik; üstündeki çarpılar kademe</li>
+    <li><svg width="36" height="16"><path d="M2 8 H24" stroke="var(--fr)" stroke-width="5"/><path d="M34 8 L22 1 L22 15 Z" fill="var(--fr)"/></svg>Taarruz ekseni; ince olan destek, kesikli olan baskın veya aldatma</li>
+    <li><svg width="36" height="16"><path d="M18 1 L25 8 L18 15 L11 8 Z" fill="var(--hot)" stroke="var(--ho)" stroke-width="1.8"/></svg>ABD üssü veya üretim tesisi</li>
+    <li><svg width="36" height="16"><path d="M2 8 H24" stroke="var(--ho)" stroke-width="3" stroke-dasharray="5 4"/><path d="M34 8 L23 2 L23 14 Z" fill="var(--ho)"/></svg>Beklenen ABD karşı hareketi</li>
+    <li><svg width="36" height="16"><path d="M2 10 H34" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="8 4"/><path d="M6 4 l4 4 m0 -4 l-4 4 M18 4 l4 4 m0 -4 l-4 4 M30 4 l4 4 m0 -4 l-4 4" stroke="var(--fr)" stroke-width="1.5"/></svg>Faz hattı ve engel kuşağı</li>
+    <li><svg width="36" height="16"><rect width="36" height="16" fill="url(#hB)" stroke="var(--fr)" stroke-dasharray="2 3"/></svg>İç destek bölgesi: kriz kurulunun kabul ettiği Teksas kartel ağı</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Arazi</h3>
+   <ul>
+    <li><svg width="36" height="16"><rect width="36" height="16" fill="url(#pM)"/></svg>Dağ ve kanyon: mekanize geçiş yok</li>
+    <li><svg width="36" height="16"><rect width="36" height="16" fill="url(#pD)"/></svg>Çöl: hızlı ama açık, su ikmali ağır</li>
+    <li><svg width="36" height="16"><rect width="36" height="16" fill="url(#pP)"/></svg>Plato: yüksek, kayalıkla biten</li>
+    <li><svg width="36" height="16"><rect width="36" height="16" fill="url(#pL)"/></svg>Ova: tank arazisi, havaya tamamen açık</li>
+    <li><svg width="36" height="16"><path d="M2 8 H34" stroke="var(--contour)" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/></svg>Balcones kayalığı: ABD'nin doğal savunma hattı</li>
+    <li><svg width="36" height="16"><path d="M2 8 H34" stroke="var(--ink)" stroke-width="2.4"/></svg>Sınır: Meksika tarafındaki sur hattı güçlendirildi, kara geçişleri kapalı</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="yarin" class="band alt">
+ <div class="wrap">
+  <h2>Yarın: üç son saat, her bakan kendi sınıfında</h2>
+  <p>Kriz kurulu dün akşam duyurdu: normal direktifler 11.00'e, savaş direktifleri 12.00'ye, savunma direktifleri 13.00'e kadar. Sonrası kabul edilmiyor. Bir kâğıt, yazıldığı komisyonun kriz divanı ve oturum başkanı imzalamazsa kesin ret alıyor. Bu yüzden her bakan kendi sınıfında yazar, devlet başkanı sabah imza turu yapar.</p>
+  <div class="tl">
+   <div class="c11"><h3><b>11.00</b>Normal direktifler</h3><ol>
+    <li><a href="#n1">N1 Envanter talebi</a><span class="who">Savunma Bakanı · Amfi 2</span></li>
+    <li><a href="#n2">N2 Güney Kore alımı</a><span class="who">Enerji ve Ticaret Bakanı · 205 · Kore başkanının imzası</span></li>
+    <li><a href="#n3">N3 Pakistan alımı</a><span class="who">Enerji ve Ticaret Bakanı · 205 · Pakistan başkanının imzası</span></li>
+    <li><a href="#n4">N4 Birleşik Kuzey Komutanlığı</a><span class="who">Dışişleri Bakanı · 104 · Pakistan, Afganistan, Kolombiya imzaları</span></li></ol></div>
+   <div class="c12"><h3><b>12.00</b>Savaş direktifleri</h3><ol>
+    <li><a href="#s1">S1 Faz 1: açılış</a><span class="who">Savunma Bakanı · Amfi 2 · Panama maddesi için Kolombiya imzası</span></li>
+    <li><a href="#s2">S2 Faz 2 doğu</a><span class="who">Savunma Bakanı · Amfi 2 · Muz Kalkanı için Kolombiya imzası</span></li>
+    <li><a href="#s3">S3 Faz 2 batı</a><span class="who">Savunma Bakanı · Amfi 2</span></li></ol>
+    <p class="small muted" style="margin:8px 0 0">N1'in onayı 12.00'den önce gelmezse S kâğıtlarını yine verin; rakamları onaylı alımlara dayandırın.</p></div>
+   <div class="c13"><h3><b>13.00</b>Savunma direktifleri</h3><ol>
+    <li><a href="#d1">D1 Kıyı, sınır, başkent</a><span class="who">Savunma Bakanı · Amfi 2</span></li>
+    <li><a href="#d2">D2 İç cephe ve ele geçen kentler</a><span class="who">İçişleri Bakanı · 105</span></li></ol>
+    <p class="small muted" style="margin:8px 0 0">ABD de 13.00'e kadar savunma kâğıdı verecek. Bizim savunma kâğıtlarımız ABD'nin beklenen karşı hamlelerini, Körfez'e çıkarmayı ve hava saldırısını önceden karşılamalı.</p></div>
+  </div>
+  <div class="cols" style="margin-top:22px">
+   <div><h3>Devlet başkanının sabah listesi</h3><ul>
+    <li>Ekibin bütün kâğıtlarını imzala; Kolombiya, Pakistan, Afganistan ve Güney Kore başkanlarının imzalarını sen topla.</li>
+    <li>Brezilya'dan Muz Kalkanı ve Birleşmemiş Milletler Cemiyeti taahhüdünün geçerli olduğunu yazılı olarak iste.</li>
+    <li>Kürsüde harekâtı açıklama. Ekipteki "gizli kalsın" kararı doğru; Türk üsleri ve ortak para bloğu üzerinden bilgi sızabilir.</li></ul></div>
+   <div><h3>Kürsüde söylenebilecek gerekçe</h3><ul>
+    <li>ABD Kanada'yı ilhak ederek toprak bütünlüğü ilkesini kendisi çiğnedi.</li>
+    <li>ABD Meksika'ya bütün yardımı ve ticareti kesti (n220).</li>
+    <li>ABD'nin kendi güney sınırındaki silahlı ayrılıkçı gruplar Meksika'nın güvenliğini tehdit ediyor.</li>
+    <li>Bunları savaş açıklaması olarak değil, meşru savunma hazırlığı olarak anlat.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="durum" class="band">
+ <div class="wrap">
+  <h2>Durum: ABD Avrupa'yı ve İran'ı masadan çekti, bizimle tek başına uğraşabilir</h2>
+  <div class="g2">
+   <div>
+    <div class="fig world boxed" id="mWorld" role="img" aria-label="Simülasyondaki ittifaklara göre dünya haritası"><svg></svg></div>
+    <p class="small muted" style="margin-top:8px">Renkler kriz kurulunun onayladığı direktiflere göre. Simülasyonda 25 ülke delegasyonu var; açık gri ülkeler oyunda temsil edilmiyor.</p>
+   </div>
+   <div>
+    <h3>Taraflar</h3>
+    <ul class="blocs">
+     <li><i style="background:var(--frs)"></i><span><b>Koalisyon çekirdeği:</b> Meksika, Pakistan, Afganistan. El-Mustafa İttifakı karşılıklı savunma öngörüyor; Pakistan ve Afganistan, Meksika'nın limanlarını, yollarını ve sınır hattını kullanabilir. <span class="ref">n317</span></span></li>
+     <li><i style="background:var(--frt)"></i><span><b>Latin Amerika anlaşması:</b> Brezilya hariç 18 ülke; karşılıklı savunma ile liman ve demiryolu erişimi. Bu ülkeler oyunda temsil edilmiyor, katkılarını kriz kurulu belirler. Kolombiya ayrıca Muz Kalkanı ve Birleşmemiş Milletler Cemiyeti'nde. <span class="ref">mx47, n207, n258</span></span></li>
+     <li><i style="background:var(--net)"></i><span><b>Çift taraflı:</b> Brezilya, Meksika ve Kolombiya ile iki savunma anlaşması imzaladı. Aynı zamanda Çin ile saldırmazlık paktı var ve Venezuela'yı yönetiyor. Ekip ABD ile anlaşma imzaladığını duymuş. Güvenmeyin. <span class="ref">n90, n349</span></span></li>
+     <li><i style="background:var(--hot);border-color:var(--ho)"></i><span><b>ABD:</b> Kanada artık 51. eyalet. Meksika, Kolombiya ve Brezilya'ya yardımı ve ticareti kesti. <span class="ref">n26, n220</span></span></li>
+     <li><i style="background:repeating-linear-gradient(45deg,var(--oth) 0 3px,color-mix(in srgb,var(--ho) 45%,transparent) 3px 5px)"></i><span><b>ABD ile saldırmazlık:</b> İngiltere, Almanya, Fransa, İtalya, İran. Bize karşı savaşmazlar, ama bizim yanımızda da savaşmazlar. İtalya ABD karşıtı harekâta hava sahasını kapattı. <span class="ref">n211, n171, n141, n71, n402</span></span></li>
+     <li><i style="background:var(--amt)"></i><span><b>Diğer simülasyon ülkeleri:</b> Çin Japonya'ya saldırdı ve Tayvan'ı ablukaya aldı. Türkiye'nin Kabil'de ve Cartagena'da üssü var, kendisi de ABD ile ortak para bloğunda. Güney Kore Meksika'ya karşılıklı destek sözü verdi. <span class="ref">n383, n62, n109, n198, mx55</span></span></li>
+    </ul>
+   </div>
+  </div>
+  <h3 style="margin-top:26px">Kuvvet tablosu</h3>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Taraf</th><th class="n">Personel</th><th class="n">Tank</th><th class="n">Savaş uçağı</th><th class="n">Taarruz hel.</th><th>Deniz</th><th>Kaynak</th></tr></thead>
+   <tbody>
+    <tr><td><b>Meksika</b></td><td class="n">387.000 + 500.000 sözleşmeli</td><td class="n">122</td><td class="n">30 Typhoon</td><td class="n">15</td><td>164 gemi, 1 denizaltı, 1 uçak gemisi</td><td class="ref">envanter, n316, n106, n193, n185</td></tr>
+    <tr><td><b>Muz Kalkanı ortak gücü</b></td><td class="n">130.000</td><td class="n">300</td><td class="n">72</td><td class="n">–</td><td>18 fırkateyn/korvet, 30 karakol</td><td class="ref">n258</td></tr>
+    <tr><td><b>Kolombiya, Guatemala grubu</b></td><td class="n">15.000</td><td class="n">100</td><td class="n">24</td><td class="n">12</td><td>4 fırkateyn, 6 korvet; 4 hava savunma bataryası</td><td class="ref">n179</td></tr>
+    <tr><td><b>Kolombiya, toplam</b></td><td class="n">615.000</td><td class="n">?</td><td class="n">34 (hedef 80)</td><td class="n">?</td><td>büyütme 15 yıl sürecek</td><td class="ref">n95, n126</td></tr>
+    <tr><td><b>Pakistan</b></td><td class="n">600.000</td><td class="n">3.000</td><td class="n">300</td><td class="n">?</td><td>8 denizaltı</td><td class="ref">n379 tahsis rakamları</td></tr>
+    <tr><td><b>ABD, yeni sipariş</b></td><td class="n">?</td><td class="n">+500</td><td class="n">+250</td><td class="n">+500</td><td>+15 destroyer</td><td class="ref">n267</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="small muted" style="margin-top:8px">ABD'nin temel envanteri kriz grubunda paylaşılmamış. Yalnız yeni üretim siparişi bile Meksika'nın tankının 4 katı, savaş uçağının 8 katı. Pakistan rakamları, reddedilen Hindistan harekâtında ayrılan kuvvetten alındı.</p>
+  <h3 style="margin-top:26px">Rehberdeki ABD: kapasite yerinde, dikkati dağınık</h3>
+  <ul class="facts">
+   <li><b>Yalnız:</b> ABD 2026'da NATO'dan ayrıldı, 2040 baharında Orta Doğu'dan çekildi. Simülasyonda da Avrupa ülkeleriyle tek tek saldırmazlık imzaladı.</li>
+   <li><b>Pasifik'e bağlı:</b> Çin'in Tayvan harekâtı ve Kuzey Kore taarruzu sürüyor. Simülasyonda Çin Japonya'ya da saldırdı, ABD de Japonya ile güvenlik anlaşması imzaladı (n383, n40). Deniz ve hava gücünün bir bölümü orada.</li>
+   <li><b>Parasız:</b> Dolar rezerv statüsünü yitirdi, borçlanma pahalı. Yeni üretim siparişi bu yükü artırıyor; uzun savaşı finanse etmekte zorlanır.</li>
+   <li><b>Güney sınırı kırılgan:</b> 2030'lardan beri Meksika sınırına yakın Amerikan bölgelerinde silahlı ayrılıkçı gruplar var. Rehbere göre Washington'un asıl korkusu bu grupların sınırın iki yakasındaki ağlarla birleşmesi.</li>
+   <li><b>Kanada yükü:</b> Fransızca konuşan topluluklar ve eski eyaletlerle uyum sorunu, bütçeye ek yük.</li>
+   <li><b>Uyarı:</b> Rehber açıkça "2040 yılında ABD askerî kapasitesini kaybetmiş değil" diyor.</li>
+  </ul>
+  <p>Sonuç: savaşı kısa tutmak, ABD'nin dikkati Pasifik'teyken başlamak ve güney sınırındaki ağları kullanmak bu zaafların üçüne birden oynar.</p>
+  
+<div class="note"><b>Neden tam işgal değil?</b> ABD'nin temel ordusu bilinmiyor ve üzerine 1.700 ağır sistemlik yeni sipariş geliyor. Meksika'nın hava savunması ve roketatarı yok. Avrupa'dan kimse bizim için savaşmayacak. Hedef sınırlı tutulursa büyük metropoller (Los Angeles, Phoenix, San Antonio, Houston) dışarıda kalır. Böylece kriz kurulunu da "aşırı yararlanma" reddine itmemiş oluruz.</div>
+ </div>
+</section>
+
+<section id="envanter" class="band alt">
+ <div class="wrap">
+  <h2>Meksika envanteri: tank ve uçak geldi, hava savunması hâlâ sıfır</h2>
+  <div class="g2r">
+   <div>
+    <div class="scroll">
+    <table class="stack">
+     <thead><tr><th>Kalem</th><th class="n">Başlangıç</th><th>Onaylı alım</th><th class="n">Şimdi</th></tr></thead>
+     <tbody>
+      <tr><td>Aktif personel</td><td class="n">387.000</td><td>+500.000 sözleşmeli er <span class="ref">n185</span></td><td class="n">887.000</td></tr>
+      <tr><td>Yedek / paramiliter</td><td class="n">98.653 / 120.000</td><td></td><td class="n">218.653</td></tr>
+      <tr><td>Tank</td><td class="n">0</td><td>+75 Fransa, +47 Japonya <span class="ref">n316, n106</span></td><td class="n">122</td></tr>
+      <tr><td>Savaş uçağı</td><td class="n">0</td><td>+30 Eurofighter Typhoon, İspanya <span class="ref">n193</span></td><td class="n">30</td></tr>
+      <tr><td>Hafif saldırı uçağı</td><td class="n">32</td><td>lisanslı üretim: 13 Gripen E, 37 A-29, süre belirsiz <span class="ref">n388</span></td><td class="n">32</td></tr>
+      <tr><td>Taarruz helikopteri</td><td class="n">0</td><td>+15 Fransa <span class="ref">n316</span></td><td class="n">15</td></tr>
+      <tr><td>Helikopter / nakliye uçağı</td><td class="n">173 / 40</td><td></td><td class="n">173 / 40</td></tr>
+      <tr><td>SİHA</td><td class="n">0</td><td>+100 (200 de okunabilir) Türkiye <span class="ref">mx13</span></td><td class="n">100</td></tr>
+      <tr><td>Zırhlı araç</td><td class="n">23.548</td><td></td><td class="n">23.548</td></tr>
+      <tr><td>Kundağı motorlu topçu</td><td class="n">35</td><td></td><td class="n">35</td></tr>
+      <tr><td>Roketatar</td><td class="n">0</td><td></td><td class="n">0</td></tr>
+      <tr><td>Hava savunma</td><td class="n">0</td><td></td><td class="n">0</td></tr>
+      <tr><td>Deniz</td><td class="n">164</td><td>+3 devriye (Japonya), +1 denizaltı (Fransa), +1 uçak gemisi (İtalya) <span class="ref">n153, n316, mx33</span></td><td class="n">169</td></tr>
+      <tr><td>Hafif silah</td><td class="n">–</td><td>+200.000 Pakistan, 100 milyon $ <span class="ref">n381</span></td><td class="n">200.000</td></tr>
+      <tr><td>İstihbarat</td><td class="n">–</td><td>İngiltere uydu görüntüsü, 1 yıl, amacı kartel takibi <span class="ref">n206</span></td><td class="n">var</td></tr>
+     </tbody>
+    </table>
+    </div>
+    <p class="small muted" style="margin-top:10px">Bekleyen: Çin'den 1.000 drone, Güney Kore'den uçak, Japonya'dan 10 gemi (gizli belge, kararı çelişkili). Reddedilen: Hindistan'dan savaş gemisi. İtalya'nın verdiği uçak gemisine konacak uçak yok; ancak helikopter platformu olarak kullanılabilir.</p>
+   </div>
+   <div>
+    <h3>Kalan açıklar, öncelik sırasıyla</h3>
+    <div class="scroll">
+    <table class="stack">
+     <thead><tr><th>#</th><th>Açık</th><th>Hedef</th><th>En uygun kaynak</th></tr></thead>
+     <tbody>
+      <tr><td><b>1</b></td><td><b>Hava savunma</b><br><span class="small muted">Elde sıfır. ABD hava gücü karşısında hiçbir mevzi tutunamaz.</span></td><td>4 orta–uzun menzil bataryası, 2 kısa menzil taburu, 1.500 omuzdan atılan füze</td><td>Güney Kore (KM-SAM), Pakistan (HQ-9/P, LY-80). Geçici çözüm: Kolombiya'nın Guatemala'daki 4 bataryası</td></tr>
+      <tr><td><b>2</b></td><td><b>Roketatar</b></td><td>36 güdümlü roketatar</td><td>Güney Kore (Chunmoo), Pakistan (A-100, Fatah)</td></tr>
+      <tr><td><b>3</b></td><td><b>Topçu</b><br><span class="small muted">35 obüs iki eksene yetmez.</span></td><td>48 kundağı motorlu obüs</td><td>Güney Kore (K9)</td></tr>
+      <tr><td><b>4</b></td><td><b>Drone</b></td><td>Çin kararını takip et; eldeki SİHA'lara ek 1.000 FPV ve kamikaze</td><td>Çin, Türkiye, Pakistan (Shahpar)</td></tr>
+      <tr><td><b>5</b></td><td><b>Tank</b><br><span class="small muted">122'ye karşı 500 yeni Abrams.</span></td><td>200 tank</td><td>Pakistan (Al-Khalid); elinde 3.000 tank var</td></tr>
+      <tr><td><b>6</b></td><td><b>Tanksavar ve kıyı füzesi</b></td><td>3.000 tanksavar füzesi, 6 kıyı bataryası</td><td>Pakistan, Güney Kore</td></tr>
+     </tbody>
+    </table>
+    </div>
+    <p class="small muted" style="margin-top:10px">Bütçe: simülasyonda başlangıç 306 milyar $. Kayıtlı en büyük ödemeler İngiltere'ye 45 milyar $ (denizaltı fabrikası ve lojistik), nükleer santral 12, fabrikalar 4,5 milyar $. Kabaca 240 milyar $ kalıyor; kesin rakamı kriz kurulunun hesabı belirler. Yukarıdaki listenin tamamı yaklaşık 8–12 milyar $ tutar. Para yeter; asıl soru satıcının imzası ve teslim süresi.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="koridorlar" class="band">
+ <div class="wrap">
+  <h2>Yedi giriş koridorundan yalnız ikisi mekanize bir orduya açık</h2>
+  <p>Sınır 3.145 km. Batıda dağ ve çöl, ortada Big Bend kanyonları, doğuda Teksas'ın düz çalı ovası var. Mekanize bir ordu için iki kapı gerçekten açık: Laredo ve Körfez kıyısı. ABD'nin doğal savunma hattı San Antonio–Austin boyunca uzanan Balcones kayalığı; bizim hattımız ondan önceki son nehir olan Nueces. Senaryoya göre ABD'nin güney sınırında ayrılıkçı silahlı gruplar var (n98). Kriz kurulu, Teksas'ta Meksika için çalışan bir kartel ağının varlığını da kabul etmiş. Bu iki unsur keşif ve lojistik sabotajı için kullanılabilir.</p>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>#</th><th>Koridor</th><th>Eksen</th><th>Arazi</th><th>Mekanize hareket</th><th>ABD yoğunluğu</th><th>Karar</th></tr></thead>
+   <tbody>
+    <tr><td><b>1</b></td><td><b>Pasifik</b></td><td>Tijuana → San Diego → Los Angeles (I-5)</td><td>Kesintisiz kent dokusu; Camp Pendleton I-5'in tam üstünde</td><td><span class="tag t-h">Düşük</span></td><td><span class="tag t-h">Çok yüksek</span> I MEF, Pasifik Filosu</td><td>Aldatma (ESPEJO)</td></tr>
+    <tr><td><b>2</b></td><td><b>Colorado / Imperial</b></td><td>San Luis → Yuma; Mexicali → El Centro</td><td>Açık çöl, Colorado nehri, sonra tek dağ geçidi (San Gorgonio)</td><td><span class="tag t-m">Orta</span></td><td><span class="tag t-h">Yüksek</span> Yuma, 29 Palms</td><td>Sınırlı: Yuma'yı al (COYOTE), El Centro'da dur</td></tr>
+    <tr><td><b>3</b></td><td><b>Sonora</b></td><td>Nogales → Tucson (I-19); Agua Prieta → Benson</td><td>Çöl ve dağ adacıkları; su kıt</td><td><span class="tag t-m">Orta</span></td><td><span class="tag t-m">Orta</span> Davis-Monthan, Huachuca</td><td>Destek taarruzu (CÓNDOR)</td></tr>
+    <tr><td><b>4</b></td><td><b>El Paso geçidi</b></td><td>Cd. Juárez → El Paso (I-10, I-25)</td><td>Franklin Dağları ile Juárez sıradağı arasında dar kent geçidi</td><td><span class="tag t-h">Düşük</span></td><td><span class="tag t-h">En yüksek</span> Fort Bliss, 1. Zırhlı</td><td>Saldırma. Tespit et ve kuşat.</td></tr>
+    <tr><td><b>5</b></td><td><b>Big Bend / Presidio</b></td><td>Ojinaga → Presidio → Marfa → Van Horn (US-67, US-90)</td><td>Kanyonlar ve tek yol; Río Conchos vadisi Ojinaga'ya iner</td><td><span class="tag t-h">Çok düşük</span></td><td><span class="tag t-l">Çok düşük</span></td><td>Baskın: I-10'u kes (PUMA)</td></tr>
+    <tr><td><b>6</b></td><td><b>I-35 Laredo</b></td><td>Nuevo Laredo, Piedras Negras → Cotulla → San Antonio</td><td>Düz çalı ovası; Nueces'e kadar engel yok</td><td><span class="tag t-l">Yüksek</span></td><td><span class="tag t-m">Orta</span> JBSA eğitim ağırlıklı; Fort Hood 330 km kuzeyde</td><td><span class="tag t-f">Ana taarruz</span> ÁGUILA</td></tr>
+    <tr><td><b>7</b></td><td><b>Körfez kıyısı</b></td><td>Matamoros, Reynosa → Brownsville → Kingsville → Corpus Christi (US-77)</td><td>Düz kıyı ovası, King Ranch boşluğu, lagünler</td><td><span class="tag t-l">Yüksek</span></td><td><span class="tag t-m">Orta</span> NAS Kingsville, NAS Corpus Christi</td><td>Destek taarruzu (JAGUAR)</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="small muted" style="margin-top:12px">Neden Nueces ve Gila: Nueces ile Río Bravo arası 1836–1848 arasında tartışmalı topraktı, Gila'nın güneyi 1854'e kadar Meksika'ydı (Gadsden Alımı). İki nehir hem tarihî meşruiyet hem doğal savunma hattı veriyor ve hiçbir büyük ABD metropolü hattın içinde kalmıyor.</p>
+ </div>
+</section>
+
+<section id="icra" class="band alt">
+ <div class="wrap">
+  <h2>İcra: dört faz, her biri ayrı direktif</h2>
+  <p>Kriz kurulu ilk iki gün saldırı talimatı almadı. Kendi notuyla "tek talimatla çözülemeyecek kadar büyük" olayları da revizeye gönderiyor. Bu yüzden her faz ayrı kâğıt, her kâğıtta asker sayısı, güzergâh, saat ve bütçe yazılı.</p>
+  <div class="phases">
+   <div class="ph"><h3>Faz 0: Hazırlık</h3><div class="when">Yarın 11.00'e kadar</div><ul>
+    <li>Savunma Bakanı güncel envanteri ister. Bu yapılmazsa saldırı "önce envanter isteği yok" diye reddedilir.</li>
+    <li>Birleşik Kuzey Komutanlığı ve müttefik kuvvet tahsisi kâğıdı; Pakistan, Afganistan ve Kolombiya imzalar.</li>
+    <li>Hava savunma ve roketatar alımı: Güney Kore ve Pakistan.</li>
+    <li>Kolombiya'nın Guatemala grubu Veracruz–Tampico'ya kaydırılır.</li>
+    <li>Brezilya'nın tutumu yazılı olarak teyit edilir.</li></ul></div>
+   <div class="ph"><h3>Faz 1: Şok</h3><div class="when">S → S+24 · kâğıt 12.00'ye kadar</div><ul>
+    <li>Kolombiya Panama Kanalı'nı ABD gemilerine kapatır; kilitler tahrip edilmez.</li>
+    <li>Beş köprü 173 helikopterin 60'ı ile taşınan özel kuvvetlerle sağlam ele geçirilir.</li>
+    <li>100 SİHA ön hava meydanlarını ve sınır radarlarını vurur; 30 Typhoon hava devriyesinde.</li>
+    <li>Teksas'taki ağ demiryolu ve otoyol trafiğini raporlar.</li></ul></div>
+   <div class="ph"><h3>Faz 2: Hız</h3><div class="when">S+24 → S+96</div><ul>
+    <li>ÁGUILA: Laredo–Cotulla, Nueces köprübaşı (H1).</li>
+    <li>JAGUAR: Brownsville–Kingsville–Corpus Christi limanı (H2).</li>
+    <li>CÓNDOR: Tucson kuşatması, I-10 Benson'da kesilir (H3).</li>
+    <li>COYOTE: Yuma ve Colorado köprüleri (H4).</li>
+    <li>PUMA (S+6'dan): Van Horn'da I-10 ve demiryolu (H5).</li>
+    <li>ESPEJO ve El Paso tespiti I MEF ile 1. Zırhlı'yı yerinde tutar.</li></ul></div>
+   <div class="ph"><h3>Faz 3: Tutunma</h3><div class="when">G+4 → G+21</div><ul>
+    <li>Nueces–Gila hattında tanksavar mayın kuşağı ve SİHA öldürme bölgeleri.</li>
+    <li>Hava savunması kentlerin üstünde; birlikler dağınık, aldatma hedefleri bol.</li>
+    <li>Ele geçen kentlerde su, elektrik ve hastaneler çalışır; sivil yönetim 120.000 paramiliterde.</li>
+    <li>Pakistan takviyesi Manzanillo ve Lázaro Cárdenas'a iner.</li></ul></div>
+   <div class="ph"><h3>Faz 4: Pazarlık</h3><div class="when">G+21 →</div><ul>
+    <li>Ateşkes teklifi: hat dondurulur, Panama yeniden açılır.</li>
+    <li>Kozlar: Corpus Christi limanı, Panama Kanalı, Fort Bliss cebi.</li>
+    <li>Arabulucu olarak Güney Kore ve Türkiye denenir.</li></ul></div>
+   <div class="ph cond"><h3>Faz 5: Koşullu</h3><div class="when">Yalnız ABD iç siyasette çözülürse</div><ul>
+    <li>Gila'dan Phoenix'e, Nueces'ten San Antonio'ya genişleme.</li>
+    <li>Kriz kurulu "aşırı yararlanma" der ve ABD'nin yeni üretimi sahaya iner; açık bir çözülme işareti olmadan girişmeyin.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="kuvvet" class="band">
+ <div class="wrap">
+  <h2>Neyle saldırıyoruz: eldeki onaylı envanterle</h2>
+  <p>ABD'yle havada ve denizde aynı oyunu oynamıyoruz. İlk 24 saatte 100 SİHA ön hava meydanlarını, radarları ve yakıt depolarını vurur; 30 Typhoon kendi hava sahamızı korur. Taarruzu 122 tank ve 23.548 zırhlı araçla motorize piyade gece yapar. Tutunma evresinde tanksavar mayın kuşakları (anti-personel mayın yok), SİHA öldürme bölgeleri ve bol aldatma hedefi kullanılır.</p>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Taraf</th><th>Görev</th><th>Bu harekâtta kullanılacak</th></tr></thead>
+   <tbody>
+    <tr><td><b>Meksika</b></td><td>Ana kara gövdesi, komuta, ele geçen kentlerin yönetimi</td><td>Doğuya 105.000, batıya 40.000, PUMA'ya 5.000, aldatma ve tespite 35.000 asker. 122 tank, 15 taarruz helikopteri, 30 Typhoon, 100 SİHA, 173 helikopter. 500.000 sözleşmeli er sur, liman ve arka bölge güvenliğinde.</td></tr>
+    <tr><td><b>Muz Kalkanı</b></td><td>JAGUAR'ın ikinci kademesi, Kuzey Hattı</td><td>130.000 kişilik ortak güçten 15.000 asker ve 150 tank JAGUAR'a, kalanı Coahuila–Tamaulipas'ta yedek. Brezilya payına güvenilmez.</td></tr>
+    <tr><td><b>Kolombiya</b></td><td>Panama ve Körfez kıyı savunması</td><td>Panama Kanalı'nın ABD'ye kapatılması. Guatemala grubunun 4 hava savunma bataryası, 48 topçusu ve 100 tankı Veracruz–Tampico'ya.</td></tr>
+    <tr><td><b>Pakistan</b></td><td>Hava savunma, roketatar, mühimmat; Hindistan'ı caydırma</td><td>Önerilen katkı: 2 hava savunma alayı, 2 roketatar alayı, 18 JF-17 ve SSG taburu; Meksika'nın Pasifik limanlarından. Ana kara gövdesi Hindistan sınırında kalır.</td></tr>
+    <tr><td><b>Afganistan</b></td><td>Arka bölge, düzensiz harp eğitimi</td><td>5.000 gönüllü hafif piyade; Pakistan'ın batı sınırında sükûnet.</td></tr>
+    <tr><td><b>Latin Amerika anlaşması ülkeleri</b></td><td>Liman, hava sahası, gözetleme</td><td>Küba: Florida Boğazı ve Yucatán Kanalı gözetlemesi. Honduras: Soto Cano'daki ABD personeline güvenli çıkış. Şili ve Peru: Pasifik'te gözetleme. Asker katkısını kriz kurulu belirler.</td></tr>
+    <tr><td><b>Güney Kore</b></td><td>Tedarikçi</td><td>Karşılıklı destek anlaşması (mx55) hava savunma, roketatar ve obüs alımı için kullanılır.</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section id="deniz" class="band alt">
+ <div class="wrap">
+  <h2>Deniz ve hava: Panama Kolombiya'da, Körfez'in kapısı Yucatán'da</h2>
+  <div class="g2">
+   <div class="fig car boxed" id="mCar" role="img" aria-label="Meksika Körfezi ve Karayip haritası"><svg></svg></div>
+   <div>
+    <p>Meksika Körfezi'nin iki kapısı var: Yucatán Kanalı ve Florida Boğazı. Yucatán'ın bir yakası bizde, diğeri anlaşma ülkesi Küba'da. Panama Kanalı Kolombiya'nın elinde. Venezuela ise artık Brezilya denetiminde.</p>
+    <ul class="facts">
+     <li><b>Panama:</b> kanalı ABD gemilerine Kolombiya kapatır. Kolombiya imzası olmadan bu madde yazılamaz.</li>
+     <li><b>Deniz gücümüz zayıf:</b> 1 denizaltı, 3 yeni devriye gemisi ve kıyı devriyeleri var. Amaç kontrol değil, Tampico ve Veracruz'a çıkarmayı pahalı kılmak.</li>
+     <li><b>Uçak gemisi:</b> İtalya'dan gelen gemiye konacak uçak yok. Veracruz'da kıyı şemsiyesi altında helikopter platformu olarak kalmalı, açık denize çıkarsa ABD donanmasının ilk hedefi olur.</li>
+     <li><b>Cartagena:</b> Kolombiya Türkiye'ye deniz üssü verdi. Türkiye ABD ile ortak para bloğunda; plan ayrıntıları bu kanaldan sızabilir.</li>
+     <li><b>En muhtemel ABD hamlesi:</b> Tampico veya Veracruz'a amfibi çıkarma; 1847'de Scott bu yoldan Mexico City'ye yürüdü. Savunma Cumbres de Maltrata geçidinde, ana yedek Mexico City'de.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="savunma" class="band">
+ <div class="wrap">
+  <h2>Savunma: Brezilya artık Venezuela'dan Kolombiya'ya komşu</h2>
+  <div class="g2r">
+   <div class="fig sam boxed" id="mSam" role="img" aria-label="Güney Amerika savunma haritası"><svg></svg></div>
+   <div>
+    <h3>Güney cephesi</h3>
+    <p>Brezilya Venezuela'yı "Kuzey Karayip Özel Bölgesi" olarak yönetiyor (n349). Bu yüzden Kolombiya'nın doğusundaki 2.200 km'lik açık ova Brezilya'nın eline geçti. Tehdit eksenleri Cúcuta, Arauca, Puerto Carreño ve Amazon'da Leticia ile Mitú. Kolombiya'nın doğal savunma hattı Bogotá'yı koruyan Doğu Kordillerası. Güneyde anlaşma ülkeleri Arjantin, Uruguay ve Paraguay Brezilya'nın komşusu; savunma Río Negro ve Uruguay Nehri hatlarında. Kâğıt üstünde Brezilya hâlâ iki savunma anlaşmamızda; ama Çin ile saldırmazlık paktı ve ABD temasları var. Brezilya'dan gelecek her talep yazılı ve imzalı olmalı.</p>
+    <h3>Asya cephesi</h3>
+    <div class="fig sas boxed" id="mSas" role="img" aria-label="Pakistan ve Afganistan savunma haritası"><svg></svg></div>
+    <p class="small" style="margin-top:10px">Hindistan ile Pakistan'ın saldırmazlık anlaşması reddedildi (n254); Pakistan'ın ana gövdesi doğuda kalmalı. Çin, Japonya cephesine ve Tayvan ablukasına kilitlendi; Pakistan'a yönelmesi şu an zor. Türkiye'nin Kabil'deki üssü (n62) Afganistan'da bilgi sızıntısı riski taşıyor.</p>
+   </div>
+  </div>
+  <h3 style="margin-top:28px">Tehdit matrisi</h3>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Cephe</th><th>Tehdit</th><th>Olasılık</th><th>Karşı tedbir</th><th>Sorumlu</th></tr></thead>
+   <tbody>
+    <tr><td><b>Teksas</b></td><td>III. Kolordu'nun I-35'ten karşı taarruzu; 500 yeni Abrams</td><td><span class="tag t-h">Kesin</span></td><td>Nueces engel kuşağı, SİHA öldürme bölgeleri, Monterrey'de zırhlı yedek</td><td>1. Ordu</td></tr>
+    <tr><td><b>Hava</b></td><td>ABD hava saldırıları; 150 yeni F-35, yaklaşık 500 Apache</td><td><span class="tag t-h">Kesin</span></td><td>Hava savunma alımı, Kolombiya bataryaları, dağıtma ve aldatma</td><td>Meksika, Kolombiya</td></tr>
+    <tr><td><b>Körfez</b></td><td>Tampico veya Veracruz'a amfibi çıkarma</td><td><span class="tag t-h">Yüksek</span></td><td>Kolombiya Guatemala grubu, kıyı füzesi alımı, Cumbres de Maltrata</td><td>Meksika, Kolombiya</td></tr>
+    <tr><td><b>Pasifik</b></td><td>ABD 3. Filo'nun Manzanillo ve Lázaro Cárdenas'a baskını</td><td><span class="tag t-m">Orta</span></td><td>Liman hava savunması, Fransa'dan gelen denizaltı</td><td>Meksika</td></tr>
+    <tr><td><b>Baja</b></td><td>I MEF'in yarımadayı kesmesi</td><td><span class="tag t-m">Orta</span></td><td>Kabul et; Tijuana ve Ensenada'da kent savunması</td><td>2. Ordu</td></tr>
+    <tr><td><b>Kolombiya doğu</b></td><td>Brezilya'nın Venezuela üzerinden Cúcuta ve Arauca'ya</td><td><span class="tag t-m">Orta</span></td><td>Doğu Kordillerası hattı; Brezilya'dan yazılı teyit</td><td>Kolombiya</td></tr>
+    <tr><td><b>Güney Koni</b></td><td>Brezilya'nın Uruguay ve Corrientes'e</td><td><span class="tag t-l">Düşük</span></td><td>Río Negro ve Uruguay Nehri hatları</td><td>Anlaşma ülkeleri</td></tr>
+    <tr><td><b>Pakistan</b></td><td>Hindistan'ın fırsatçı saldırısı</td><td><span class="tag t-m">Orta</span></td><td>Kara gövdesi doğuda sabit; Meksika'ya yalnız seçilmiş birlikler</td><td>Pakistan</td></tr>
+    <tr><td><b>İstihbarat</b></td><td>Türk üsleri (Kabil, Cartagena) üzerinden sızıntı</td><td><span class="tag t-m">Orta</span></td><td>Harekât ayrıntısı yalnız imzalı kâğıtta; müttefiklere geç bildir</td><td>Herkes</td></tr>
+    <tr><td><b>Afganistan</b></td><td>İç güvenlik; Libya'daki işçi krizi gibi yan olaylar</td><td><span class="tag t-l">Düşük</span></td><td>Durand hattında sükûnet</td><td>Afganistan</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section id="riskler" class="band alt">
+ <div class="wrap cols">
+  <div>
+   <h2>Komuta ve lojistik: tek karargâh, Monterrey</h2>
+   <ul>
+    <li><b>Birleşik Kuzey Komutanlığı</b> Monterrey'de, yedek karargâh Torreón'da. Komutan Meksika Savunma Bakanı.</li>
+    <li><b>1. Ordu (Doğu):</b> ÁGUILA ve JAGUAR; Meksika ve Muz Kalkanı.</li>
+    <li><b>2. Ordu (Batı):</b> CÓNDOR, COYOTE, ESPEJO.</li>
+    <li><b>PUMA Görev Kuvveti:</b> özel kuvvet ve hafif motorize, Ojinaga'dan.</li>
+    <li><b>Körfez Savunma:</b> Veracruz merkezli; Meksika Deniz Kuvvetleri ve Kolombiya Guatemala grubu.</li>
+    <li><b>İkmal:</b> Monterrey–Nuevo Laredo demiryolu ve 85D otoyolu. Cadereyta rafinerisi 1. Ordu'nun yakıtı ve ABD'nin ilk hedeflerinden biri; yakıt dağınık depolanır.</li>
+    <li><b>Müttefik girişi:</b> Pakistan ve Afganistan El-Mustafa gereği Manzanillo ve Lázaro Cárdenas'tan girer, Tehuantepec koridoruyla Körfez'e geçer.</li>
+    <li><b>Su:</b> Sonora ve Chihuahua'da su ikmali mühimmattan ağır gelir. Japonya'dan gelen arıtma tesisleri bu yüzden değerli.</li>
+   </ul>
+  </div>
+  <div>
+   <h2>Riskler ve dallanma planları</h2>
+   <ul>
+    <li><span class="tag t-h">Kesin</span> ABD hava üstünlüğü. Hız, gece, kent ve dağınıklık; açık arazide durulmaz.</li>
+    <li><span class="tag t-h">Yüksek</span> Müttefik güvenilirliği: Brezilya çift taraflı, Kolombiya Latin Amerika liderliğinde rakip.</li>
+    <li><span class="tag t-h">Yüksek</span> Kriz kurulu reddi: eksik imza ve detay en sık iki gerekçe.</li>
+    <li><span class="tag t-m">Orta</span> Zaman: ABD'nin yeni üretimi sahaya inerse denge bozulur.</li>
+    <li><span class="tag t-m">Orta</span> Bilgi sızıntısı: Türk üsleri ve ortak para bloğu.</li>
+   </ul>
+   <dl class="br2">
+    <dt>D1: Brezilya ABD'nin yanında açıkça yer alırsa</dt><dd>Kolombiya doğuda Kordillera hattına çekilir, Muz Kalkanı'ndaki Brezilya payı düşülür; kuzeyden asker çekilmez.</dd>
+    <dt>D2: III. Kolordu Nueces'i 7 günden önce aşarsa</dt><dd>Laredo–Monterrey derinliğinde gecikme harekâtı, Sierra Madre Oriental'e çekiliş.</dd>
+    <dt>D3: Veracruz'a çıkarma olursa</dt><dd>Cumbres de Maltrata'da savunma; Mexico City ana yedeği devreye girer.</dd>
+    <dt>D4: Kolombiya Panama maddesini imzalamazsa</dt><dd>Tehuantepec koridoru tek geçiş olarak ilan edilir, kanal kozu pazarlığa saklanır.</dd>
+    <dt>D5: ABD'de iç çözülme olursa</dt><dd>Faz 5 değerlendirilir.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section id="direktifler" class="band">
+ <div class="wrap">
+  <h2>Direktif notları: dört zorunlu başlık, üç imza, kendi el yazınız</h2>
+  <p>Kriz grubunda 409 karar var: 292 onay, 58 ret, 37 revize. Ret gerekçelerinin başında detay eksikliği, eksik imza, bütçe belirsizliği ve aşırı yararlanma geliyor. Simülasyon yönergesinin 28. ve 29. maddeleri de şekli kesinleştiriyor:</p>
+  <ul class="rules">
+   <li><b>Dört başlık zorunlu</b>Yer, dayanılan imkânlar, sonuç ve hedeflenen amaç (Madde 29). Hedeflenen amaç salonda ilan edilmez, kriz ekibi gizli tutar.</li>
+   <li><b>Üç imza zorunlu</b>Devlet başkanı, yazıldığı komisyonun kriz divanı ve oturum başkanı (Madde 28). Biri eksikse kesin ret. Anlaşmalarda karşı ülkenin başkanı da imzalar.</li>
+   <li><b>Elle ve kendi cümlenizle</b>Yapay zekâ ile yazıldığı düşünülen talimat doğrudan reddediliyor, itiraz yok. Aşağıdakiler hazır metin değil, madde notu. Simülasyon kâğıdına kendi üslubunuzla yazın.</li>
+   <li><b>Ölçülü ve tarihli</b>Tarih 05.12.2042 veya sonrası, saat yazılı. Büyük harekâtı tek kâğıda sığdırmayın; her faz ayrı kâğıt.</li>
+  </ul>
+  <div class="dirs">
+   <article class="dir" id="n1"><header><h3>N1 · Güncel envanter talebi</h3><span class="tag t-l">11.00'e kadar</span></header>
+    <dl class="dn"><dt>Yazan</dt><dd>Savunma Bakanı · Amfi 2</dd>
+    <dt>Yer</dt><dd>Meksiko, Savunma Bakanlığı</dd>
+    <dt>Dayanılan imkânlar</dt><dd>Onaylı alımlar: Fransa'dan 75 tank, 15 taarruz helikopteri, 1 denizaltı; Japonya'dan 47 tank ve 3 devriye gemisi; İspanya'dan 30 Eurofighter Typhoon; İtalya'dan 1 uçak gemisi; Türkiye'den SİHA; Pakistan'dan 200.000 silah; 500.000 sözleşmeli er. Bekleyen: Çin'den 1.000 drone, Güney Kore'den uçak.</dd>
+    <dt>Sonuç</dt><dd>Kriz kurulu teslim edilen ve yoldaki kalemleri ayrı ayrı bildirir.</dd>
+    <dt>Hedeflenen amaç</dt><dd>Savaş direktiflerinin "önce envanter istenmedi" gerekçesiyle reddedilmesini önlemek; rakamları resmîleştirmek.</dd>
+    <dt>İmzalar</dt><dd>Devlet Başkanı, Savunma Bakanı, Amfi 2 kriz divanı ve oturum başkanı</dd></dl>
+   </article>
+   <article class="dir" id="n2"><header><h3>N2 · Güney Kore'den hava savunma, roketatar, obüs</h3><span class="tag t-l">11.00'e kadar</span></header>
+    <dl class="dn"><dt>Yazan</dt><dd>Enerji ve Ticaret Bakanı · 205</dd>
+    <dt>Yer</dt><dd>Meksiko ve Seul</dd>
+    <dt>Dayanılan imkânlar</dt><dd>Meksika–Güney Kore karşılıklı destek anlaşması (onaylı). Ödeme: 3 milyar $ ve 5 yıl boyunca yılda 2 milyon varil ham petrol.</dd>
+    <dt>İçerik</dt><dd>4 KM-SAM orta menzil hava savunma bataryası, 36 Chunmoo roketatar ve mühimmatı, 48 K9 kundağı motorlu obüs, 60 günlük eğitim ekibi. Teslim Lázaro Cárdenas limanı, ilk parti 30 gün içinde.</dd>
+    <dt>Sonuç</dt><dd>Meksika'nın hava savunması sıfırdan 4 bataryaya, roketatarı 36'ya, obüsü 83'e çıkar.</dd>
+    <dt>Hedeflenen amaç</dt><dd>Nueces hattını ABD hava gücüne karşı tutabilmek.</dd>
+    <dt>İmzalar</dt><dd>Meksika ve Güney Kore devlet başkanları, iki tarafın ticaret bakanları, 205 kriz divanı ve oturum başkanı</dd></dl>
+   </article>
+   <article class="dir" id="n3"><header><h3>N3 · Pakistan'dan hava savunma ve İHA</h3><span class="tag t-l">11.00'e kadar</span></header>
+    <dl class="dn"><dt>Yazan</dt><dd>Enerji ve Ticaret Bakanı · 205</dd>
+    <dt>Yer</dt><dd>Meksiko ve İslamabad</dd>
+    <dt>Dayanılan imkânlar</dt><dd>El-Mustafa İttifakı (n317). Ödeme: 1,5 milyar $ ve 2 milyon varil ham petrol.</dd>
+    <dt>İçerik</dt><dd>2 HQ-9/P uzun menzil taburu, 1 LY-80 orta menzil taburu, 1.000 omuzdan atılan hava savunma füzesi, 200 Shahpar İHA, 24 A-100 roketatar. Manzanillo limanından teslim.</dd>
+    <dt>Sonuç</dt><dd>Monterrey, Nuevo Laredo ve Tampico üzerinde katmanlı hava savunması kurulur.</dd>
+    <dt>Hedeflenen amaç</dt><dd>Kore teslimatı gecikirse açığı kapatmak; Pakistan'ı harekâta maddi olarak bağlamak.</dd>
+    <dt>İmzalar</dt><dd>Meksika ve Pakistan devlet başkanları, iki tarafın ticaret bakanları, 205 kriz divanı ve oturum başkanı</dd></dl>
+   </article>
+   <article class="dir" id="n4"><header><h3>N4 · Birleşik Kuzey Komutanlığı ve müttefik kuvvetler</h3><span class="tag t-l">11.00'e kadar</span></header>
+    <dl class="dn"><dt>Yazan</dt><dd>Dışişleri Bakanı · 104</dd>
+    <dt>Yer</dt><dd>Monterrey, Nuevo León</dd>
+    <dt>Dayanılan imkânlar</dt><dd>El-Mustafa İttifakı (n317), Latin Amerika Savunma ve Lojistik İşbirliği Anlaşması, Muz Kalkanı (n258), Birleşmemiş Milletler Cemiyeti (n207).</dd>
+    <dt>İçerik</dt><dd>Ortak komuta Monterrey'de, yedek karargâh Torreón'da. Kolombiya'nın Guatemala grubu (15.000 asker, 100 tank, 48 topçu, 4 hava savunma bataryası, 12 taarruz helikopteri) 6 günde Veracruz–Tampico'ya intikal eder. Muz Kalkanı'ndan 15.000 asker ve 150 tank Tamaulipas'a gelir. Pakistan'dan 2 hava savunma alayı, 2 roketatar alayı, 18 JF-17 ve 1 SSG taburu, Afganistan'dan 5.000 gönüllü gelir. Müttefik birliklerin iaşe ve yakıtı Meksika'dan: 4 milyar $.</dd>
+    <dt>Sonuç</dt><dd>Ortak komuta kurulur, müttefik birlikler Meksika'ya intikal eder.</dd>
+    <dt>Hedeflenen amaç</dt><dd>Savaş direktiflerinde müttefik birlikleri kullanabilmek; Kolombiya'nın hava savunmasını Körfez kıyısına çekmek.</dd>
+    <dt>İmzalar</dt><dd>Meksika, Pakistan, Afganistan ve Kolombiya devlet başkanları; 104 kriz divanı ve oturum başkanı</dd></dl>
+   </article>
+   <article class="dir" id="s1"><header><h3>S1 · Faz 1: açılış</h3><span class="tag t-h">12.00'ye kadar</span></header>
+    <dl class="dn"><dt>Yazan</dt><dd>Savunma Bakanı · Amfi 2</dd>
+    <dt>Yer</dt><dd>Río Bravo köprüleri; Laughlin (Del Rio), NAS Kingsville, NAS Corpus Christi ve Biggs (Fort Bliss) hava meydanları; Panama Kanalı</dd>
+    <dt>Dayanılan imkânlar</dt><dd>173 helikopterin 60'ı, 40 nakliye uçağının 12'si, 4.000 özel kuvvet, 15 taarruz helikopteri, 100 SİHA, 30 Eurofighter Typhoon. Bütçe 2,5 milyar $.</dd>
+    <dt>İçerik</dt><dd>S saati 06.12.2042, 03.00. Beş köprü hava indirmeyle sağlam ele geçirilir: Nuevo Laredo–Laredo, Piedras Negras–Eagle Pass, Reynosa–Pharr, Matamoros–Brownsville, Ojinaga–Presidio. SİHA'lar pistleri, sınır radarlarını ve askerî yakıt depolarını vurur. Typhoon'lar Monterrey ve Hermosillo üzerinde devriye uçar. Kolombiya kanalı ABD gemilerine kapatır, kilitler korunur. Sivil yerleşim, baraj, su ve enerji tesisi hedef değildir.</dd>
+    <dt>Sonuç</dt><dd>ABD'nin sınıra yakın hava meydanları 24–48 saat kullanılamaz; köprüler sağlam kalır; ABD donanması kanaldan geçemez.</dd>
+    <dt>Hedeflenen amaç</dt><dd>Faz 2'nin ilk 96 saatine zaman kazandırmak.</dd>
+    <dt>İmzalar</dt><dd>Meksika Devlet Başkanı ve Savunma Bakanı; Kolombiya Devlet Başkanı (Panama maddesi); Amfi 2 kriz divanı ve oturum başkanı</dd></dl>
+   </article>
+   <article class="dir" id="s2"><header><h3>S2 · Faz 2 doğu: ÁGUILA ve JAGUAR</h3><span class="tag t-h">12.00'ye kadar</span></header>
+    <dl class="dn"><dt>Yazan</dt><dd>Savunma Bakanı · Amfi 2</dd>
+    <dt>Yer</dt><dd>Güney Teksas: Laredo, Cotulla, McAllen, Brownsville, Kingsville, Corpus Christi; Nueces Nehri hattı</dd>
+    <dt>Dayanılan imkânlar</dt><dd>ÁGUILA: 60.000 asker, 122 tank (75 Fransa, 47 Japonya), 6.000 zırhlı araç, 35 kundağı motorlu obüs, 8 taarruz helikopteri. JAGUAR: 45.000 asker (30.000 Meksika, 15.000 Muz Kalkanı), Muz Kalkanı'ndan 150 tank, 4.000 zırhlı araç, 7 taarruz helikopteri. Bütçe 6 milyar $.</dd>
+    <dt>İçerik</dt><dd>ÁGUILA Nuevo Laredo ve Piedras Negras köprülerinden girer; I-35 boyunca Laredo'dan Cotulla'ya, US-83 boyunca Eagle Pass'ten Crystal City'ye ilerler; Cotulla'daki Nueces köprüsünü alır. JAGUAR Matamoros ve Reynosa'dan girer; US-77 ve US-281 ile Kingsville'e ve Corpus Christi limanına ilerler. İlerleme gece yapılır. Kentlerde sivil yönetimi 20.000 Ulusal Muhafız devralır. Hedefler alınınca Nueces boyunca tanksavar mayın kuşağı ve SİHA gözetleme hattı kurulur. İkmal Monterrey–Nuevo Laredo demiryolu ve 85D otoyolundan, yakıt Cadereyta'dan dağınık depolara.</dd>
+    <dt>Sonuç</dt><dd>96 saat içinde Nueces'in güneyi Meksika denetimine geçer; Corpus Christi limanı ABD'nin askerî sevkiyatına kapanır.</dd>
+    <dt>Hedeflenen amaç</dt><dd>Nueces hattında tutunup ateşkes pazarlığına güçlü girmek.</dd>
+    <dt>İmzalar</dt><dd>Meksika Devlet Başkanı ve Savunma Bakanı; Kolombiya Devlet Başkanı (Muz Kalkanı birlikleri); Amfi 2 kriz divanı ve oturum başkanı</dd></dl>
+   </article>
+   <article class="dir" id="s3"><header><h3>S3 · Faz 2 batı: CÓNDOR, COYOTE, PUMA, ESPEJO</h3><span class="tag t-h">12.00'ye kadar</span></header>
+    <dl class="dn"><dt>Yazan</dt><dd>Savunma Bakanı · Amfi 2</dd>
+    <dt>Yer</dt><dd>Güney Arizona (Nogales, Tucson, Benson, Yuma), Batı Teksas (Presidio, Marfa, Van Horn), Tijuana ve Ciudad Juárez</dd>
+    <dt>Dayanılan imkânlar</dt><dd>CÓNDOR 30.000 asker ve 2.500 zırhlı araç; COYOTE 10.000 asker; PUMA 5.000 özel kuvvet ve hafif motorize, 12 nakliye uçağıyla ikmal; ESPEJO Tijuana'da 15.000 ve Ciudad Juárez'de 20.000 asker. Bütçe 3 milyar $.</dd>
+    <dt>İçerik</dt><dd>CÓNDOR Nogales'ten I-19 ile Tucson'u kuşatır; Agua Prieta–Douglas–Benson hattında I-10'u keser. COYOTE San Luis Río Colorado'dan Yuma'yı ve Colorado köprülerini alır. PUMA S+6'dan itibaren Ojinaga–Presidio–Marfa–Van Horn hattında I-10'u ve demiryolunu keser. ESPEJO Tijuana'da aldatma yığınağı yapar; El Paso karşısındaki tespit kuvveti doğrudan saldırmaz.</dd>
+    <dt>Sonuç</dt><dd>ABD'nin doğu–batı karayolu ve demiryolu bağlantısı iki noktadan kesilir; I MEF ile 1. Zırhlı Tümen yerinde tutulur.</dd>
+    <dt>Hedeflenen amaç</dt><dd>Gila Nehri'nin güneyini almak ve ABD'nin Teksas'a takviye kaydırmasını yavaşlatmak.</dd>
+    <dt>İmzalar</dt><dd>Meksika Devlet Başkanı ve Savunma Bakanı; Amfi 2 kriz divanı ve oturum başkanı</dd></dl>
+   </article>
+   <article class="dir" id="d1"><header><h3>D1 · Kıyı, sınır ve başkent savunması</h3><span class="tag t-m">13.00'e kadar</span></header>
+    <dl class="dn"><dt>Yazan</dt><dd>Savunma Bakanı · Amfi 2</dd>
+    <dt>Yer</dt><dd>Tampico/Altamira, Veracruz, Cumbres de Maltrata geçidi, Mexico City, Manzanillo, Lázaro Cárdenas, Baja California</dd>
+    <dt>Dayanılan imkânlar</dt><dd>Kolombiya Guatemala grubunun 4 hava savunma bataryası, 4 fırkateyn ve 6 korveti; Meksika deniz piyadesi; Fransa'dan gelen denizaltı; İtalya'dan gelen uçak gemisi. Bütçe 2 milyar $.</dd>
+    <dt>İçerik</dt><dd>Tampico ve Veracruz'da hava savunma ve kıyı mevzileri; mayın hattı yalnız kendi karasularımızda. Cumbres de Maltrata'da 2 tugay, Mexico City'de 40.000 kişilik ana yedek. Pasifik limanlarında liman güvenliği; denizaltı Pasifik'te devriye; uçak gemisi Veracruz'da helikopter platformu. Baja'da Tijuana ve Ensenada kent savunması, takviye yok.</dd>
+    <dt>Sonuç</dt><dd>ABD'nin Körfez'den amfibi çıkarması ve Pasifik limanlarına baskını pahalı hâle gelir.</dd>
+    <dt>Hedeflenen amaç</dt><dd>1847'deki Veracruz–Mexico City yolunun tekrarını önlemek.</dd>
+    <dt>İmzalar</dt><dd>Meksika Devlet Başkanı ve Savunma Bakanı; Kolombiya Devlet Başkanı (Kolombiya birlikleri); Amfi 2 kriz divanı ve oturum başkanı</dd></dl>
+   </article>
+   <article class="dir" id="d2"><header><h3>D2 · İç cephe ve ele geçen kentler</h3><span class="tag t-m">13.00'e kadar</span></header>
+    <dl class="dn"><dt>Yazan</dt><dd>İçişleri Bakanı · 105</dd>
+    <dt>Yer</dt><dd>Sınır kentleri (Tijuana, Ciudad Juárez, Nuevo Laredo, Reynosa, Matamoros), Monterrey ve ele geçen Teksas kentleri</dd>
+    <dt>Dayanılan imkânlar</dt><dd>Onaylı sur hattı güçlendirmesi, 6 aylık olağanüstü hal, 500.000 sözleşmeli er, 120.000 paramiliter. Bütçe 1 milyar $.</dd>
+    <dt>İçerik</dt><dd>150.000 sözleşmeli er sur, liman ve arka bölge güvenliğine verilir. Sınır kentlerinde sığınak ve tahliye planı uygulanır. Ele geçen kentlerde 20.000 Ulusal Muhafız sivil yönetimi kurar; su, elektrik ve hastaneler çalışmaya devam eder, gıda dağıtımı yapılır.</dd>
+    <dt>Sonuç</dt><dd>Cephe gerisi düzen korunur; ele geçen kentlerde halk ayaklanmasının ve ABD propagandasının zemini daralır.</dd>
+    <dt>Hedeflenen amaç</dt><dd>Kriz kurulunun "sivil kayıp" ve "isyan" krizi üretmesini önlemek; pazarlıkta meşruiyet kazanmak.</dd>
+    <dt>İmzalar</dt><dd>Meksika Devlet Başkanı ve İçişleri Bakanı; 105 kriz divanı ve oturum başkanı</dd></dl>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="kaynak" class="band">
+ <div class="wrap">
+  <h2>Kaynak: kriz grubundaki 363 direktif ve Meksika grubundaki 45 belge</h2>
+  <div class="cols">
+   <div>
+    <p>KRİZ BİLDİRİ GRUBU'ndaki 409 direktif fotoğrafının 363'ü okundu. Kalan 46'sı WhatsApp'tan indirilemedi; bunlardan 27'sinin kararı "Onay". Sayfadaki "n" numaraları bu fotoğrafların gruptaki sırası. Meksika grubundaki 90 görselde 45 farklı belge var; "mx" numaraları onlara ait. Ekibin yazışması, Meksika strateji raporu, 232 sayfalık simülasyon rehberi (ABD bölümü) ve 7 sayfalık yönerge ayrıca tarandı. Son saatler diplomasi grubundaki 26 Kasım 20.28 duyurusundan.</p>
+    <p>El yazısıyla net okunmayan rakamlar soru işaretiyle bırakıldı: SİHA sayısı 100 ya da 200 okunabiliyor, KC-390 sayısı 10 ya da 12, sözleşmeli er ödeneği 400 milyon $. ABD'nin temel envanteri kriz grubunda paylaşılmamış.</p>
+   </div>
+   <div>
+    <h3>Çelişkiler</h3>
+    <ul class="facts">
+     <li>Ekip "İran ABD'ye savaş açtı" diye yazmış; sonradan İran–ABD saldırmazlık anlaşması onaylanmış (n402).</li>
+     <li>Ekip "Çin ABD'nin yanına geçti" demiş. Belgelerde Çin–ABD ittifakı yok; yalnız ortak para birimi (n198) var.</li>
+     <li>Ekip Brezilya'nın ABD ile anlaştığını duymuş. Bu belge okunan görsellerde yok, belki inmeyen 46'nın içinde.</li>
+     <li>Meksika–Pakistan–Afganistan savaş ittifakının ilk sürümü reddedildi (n298), El-Mustafa adıyla yazılan sürüm onaylandı (n317).</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="padding-top:0">
+ <div class="wrap">
+  <p>Kırıkkale Üniversitesi Diplomasi Simülasyonu için hazırlanmış oyun belgesidir. Coğrafya gerçek; kuvvetler ve ittifaklar simülasyon kayıtlarından. Haritalardaki arazi bölgeleri şematik. Plan, sivillerin korunduğu ve savaş hukukuna uyan kuvvet kullanma kurallarını varsayar.</p>
+ </div>
+</footer>
+
+<script src="assets/d3.min.js"></script>
+<script src="assets/topojson.min.js"></script>
+<script src="assets/world.js"></script>
+<script src="assets/usa.js"></script>
+<script>
+{
+const W0=window.__W,U0=window.__U;
+const ok=!!(W0&&typeof W0==='object'&&W0.objects&&window.d3&&window.topojson);
+let world=[],wobj=null,stateMesh=null,mxMesh=null,allMesh=null,coastMesh=null;
+if(ok){
+ const k=Object.keys(W0.objects)[0];wobj=W0.objects[k];
+ world=topojson.feature(W0,wobj).features;
+ allMesh=topojson.mesh(W0,wobj,(a,b)=>a!==b);
+ coastMesh=topojson.mesh(W0,wobj,(a,b)=>a===b);
+ mxMesh=topojson.mesh(W0,wobj,(a,b)=>(a.id==='USA'&&b.id==='MEX')||(a.id==='MEX'&&b.id==='USA'));
+ if(U0&&typeof U0==='object'&&U0.objects){const u=Object.keys(U0.objects)[0];stateMesh=topojson.mesh(U0,U0.objects[u],(a,b)=>a!==b);}
+}
+const S=s=>new Set(s.split(' '));
+const CORE=S('MEX PAK AFG');
+const LAT=S('GTM HND SLV NIC CRI PAN CUB DOM HTI COL ECU PER BOL CHL ARG URY PRY');
+const DUAL=S('BRA VEN');
+const USB=S('USA CAN PRI');
+const NAG=S('GBR DEU FRA ITA IRN');
+const SIM=S('ESP PRT FIN GRC TUR RUS CHN JPN KOR PRK IND SAU EGY LBY SYR');
+const kcls=f=>CORE.has(f.id)?'k-co':LAT.has(f.id)?'k-co2':DUAL.has(f.id)?'k-ne':USB.has(f.id)?'k-us':NAG.has(f.id)?'k-nag':SIM.has(f.id)?'k-sim':'k-ot';
+const R=v=>Math.round(v*10)/10;
+
+function poly(ring){const f={type:'Polygon',coordinates:[ring.concat([ring[0]])]};if(d3.geoArea(f)>2*Math.PI)f.coordinates[0].reverse();return f;}
+const LS=c=>({type:'LineString',coordinates:c});
+function box(a,b,c,d){return{type:'MultiPoint',coordinates:[[a,b],[c,b],[a,d],[c,d],[(a+c)/2,b],[(a+c)/2,d]]};}
+function resample(p,step){const out=[];let carry=0;for(let i=1;i<p.length;i++){const [x0,y0]=p[i-1],[x1,y1]=p[i];const L=Math.hypot(x1-x0,y1-y0);if(!L)continue;const ux=(x1-x0)/L,uy=(y1-y0)/L;let t=carry;while(t<L){out.push([x0+ux*t,y0+uy*t,ux,uy]);t+=step;}carry=t-L;}return out;}
+
+function mk(P){
+ const T=(c,text,dir,cls)=>{const p=P(c);if(!p)return '';const o={e:[8,4.5,'start'],w:[-8,4.5,'end'],n:[0,-9,'middle'],s:[0,17,'middle'],c:[0,4.5,'middle']}[dir||'e'];return `<text x="${R(p[0]+o[0])}" y="${R(p[1]+o[1])}" text-anchor="${o[2]}" class="${cls||'lb'}">${text}</text>`;};
+ const pts=cs=>cs.map(P).filter(Boolean);
+ const arrow=(cs,w,cls,dash)=>{const p=pts(cs);if(p.length<2)return '';const n=p.length,a=p[n-2],b=p[n-1];const ang=Math.atan2(b[1]-a[1],b[0]-a[0]);const hl=Math.max(11,w*2.4),hw=Math.max(7,w*1.6);const cx=Math.cos(ang),sy=Math.sin(ang);const q=p.slice(0,-1).concat([[b[0]-cx*hl*.75,b[1]-sy*hl*.75]]);const d=d3.line().curve(d3.curveCatmullRom.alpha(.5))(q);const l=[b[0]-cx*hl-sy*hw,b[1]-sy*hl+cx*hw],r=[b[0]-cx*hl+sy*hw,b[1]-sy*hl-cx*hw];const da=dash?` stroke-dasharray="${dash}"`:'';return `<g class="${cls}"><path class="ul" d="${d}" stroke-width="${w+4}" stroke-linecap="round"/><path d="${d}" stroke-width="${w}" stroke-linecap="round"${da}/><path class="hd" d="M${R(b[0])},${R(b[1])}L${R(l[0])},${R(l[1])}L${R(r[0])},${R(r[1])}Z"/></g>`;};
+ const dia=(c,cls)=>{const p=P(c);if(!p)return '';const [x,y]=p;return `<path class="${cls||'dia'}" d="M${R(x)},${R(y-6.5)}L${R(x+6.5)},${R(y)}L${R(x)},${R(y+6.5)}L${R(x-6.5)},${R(y)}Z"/>`;};
+ const dot=(c,r)=>{const p=P(c);return p?`<circle class="dot" cx="${R(p[0])}" cy="${R(p[1])}" r="${r||3}"/>`:'';};
+ const unit=(c,ech)=>{const p=P(c);if(!p)return '';const x=p[0]-12,y=p[1]-7.5;return `<g class="unit"><rect x="${R(x)}" y="${R(y)}" width="24" height="15"/><line x1="${R(x)}" y1="${R(y)}" x2="${R(x+24)}" y2="${R(y+15)}"/><line x1="${R(x+24)}" y1="${R(y)}" x2="${R(x)}" y2="${R(y+15)}"/><text x="${R(p[0])}" y="${R(y-3)}" text-anchor="middle" class="al" style="font-size:12px;stroke-width:3px">${ech}</text></g>`;};
+ const star=c=>{const p=P(c);if(!p)return '';const pt=[];for(let i=0;i<10;i++){const r=i%2?3.6:8.5,a=-Math.PI/2+i*Math.PI/5;pt.push(`${R(p[0]+r*Math.cos(a))},${R(p[1]+r*Math.sin(a))}`);}return `<polygon class="star" points="${pt.join(' ')}"/>`;};
+ const tag=(c,t,cls)=>{const p=P(c);if(!p)return '';return `<g class="${cls}"><circle cx="${R(p[0])}" cy="${R(p[1])}" r="10"/><text x="${R(p[0])}" y="${R(p[1]+4.5)}" text-anchor="middle">${t}</text></g>`;};
+ return{T,pts,arrow,dia,dot,unit,star,tag};
+}
+
+function makeMap(el,cfg){
+ const svg=el.querySelector('svg');
+ const draw=()=>{
+  const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+  if(!ok){svg.innerHTML=`<rect width="${W}" height="${H}" class="sea"/><text x="${W/2}" y="${H/2}" text-anchor="middle" class="err">Harita verisi yüklenemedi. Sayfayı yenileyin.</text>`;return;}
+  const proj=cfg.proj();proj.fitExtent([[10,10],[W-10,H-10]],cfg.fit(W,H));
+  if(cfg.zoom){const t=cfg.zoom();if(t.k!==1||t.x||t.y){const s0=proj.scale(),t0=proj.translate();proj.scale(s0*t.k).translate([t0[0]*t.k+t.x,t0[1]*t.k+t.y]);}}
+  proj.clipExtent([[0,0],[W,H]]);
+  const path=d3.geoPath(proj);
+  const P=c=>{const p=proj(c);return p&&isFinite(p[0])&&isFinite(p[1])?p:null;};
+  const c0=cfg.center||[-100,30];const a=proj(c0),b=proj([c0[0]+1,c0[1]]);const kpd=a&&b?Math.hypot(b[0]-a[0],b[1]-a[1]):50;
+  const lvl=(kpd>28?1:0)+(kpd>90?1:0)+(kpd>170?1:0);
+  const h=mk(P);
+  let s=`<rect width="${W}" height="${H}" class="sea"/>`;
+  if(cfg.sphere)s+=`<path class="grat" d="${path({type:'Sphere'})||''}" style="stroke:var(--coast)"/>`;
+  s+=`<path class="grat" d="${path(d3.geoGraticule10())||''}"/>`;
+  s+=world.map(f=>{const d=path(f);return d?`<path class="cty ${(cfg.cls||kcls)(f)}" d="${d}"/>`:'';}).join('');
+  s+=`<path class="bord" d="${path(allMesh)||''}"/><path class="coast" d="${path(coastMesh)||''}"/>`;
+  s+=cfg.layers({P,path,W,H,kpd,lvl,h});
+  if(cfg.wrap)s=cfg.wrap(s);
+  svg.innerHTML=s;
+  if(cfg.onDraw)cfg.onDraw(proj);
+ };
+ const ro=new ResizeObserver(draw);ro.observe(el);
+ return draw;
+}
+
+/* ---------- harekât haritası ---------- */
+const ZONES=[
+ ['m','Sierra Madre Occidental',[[-109.6,31.2],[-108.2,31.0],[-107.2,29.6],[-106.2,27.8],[-105.2,26.0],[-104.2,24.4],[-103.6,23.0],[-104.8,22.6],[-105.6,23.8],[-106.6,25.4],[-107.6,27.0],[-108.6,28.6],[-109.4,30.0]],[-107.6,27.2],1],
+ ['m','S. M. Oriental',[[-103.2,26.2],[-101.6,26.5],[-100.4,26.0],[-99.6,24.8],[-99.0,23.4],[-98.6,22.4],[-99.4,22.2],[-100.0,23.2],[-100.6,24.4],[-101.4,25.2],[-103.0,25.5]],[-99.95,24.9],1],
+ ['d','Chihuahua Çölü',[[-108.0,32.6],[-105.6,33.2],[-103.6,32.4],[-102.4,31.0],[-101.6,29.6],[-101.8,27.6],[-102.6,26.4],[-103.4,25.6],[-104.4,25.2],[-105.4,26.4],[-106.4,28.2],[-107.4,30.4]],[-103.7,27.6],1],
+ ['d','Sonora Çölü',[[-116.6,33.9],[-114.4,34.7],[-112.0,34.0],[-110.8,32.8],[-110.4,31.6],[-110.0,30.0],[-109.6,28.4],[-110.6,27.9],[-111.8,28.8],[-112.8,30.2],[-113.8,31.2],[-114.9,31.9],[-115.8,32.6]],[-113.1,29.95],1],
+ ['m','',[[-117.0,33.9],[-116.3,33.8],[-115.7,32.7],[-115.3,31.2],[-114.6,29.8],[-115.1,29.6],[-115.9,30.9],[-116.5,32.1],[-117.0,32.9]],null,3],
+ ['d','Mojave',[[-118.6,35.3],[-115.4,36.2],[-114.4,35.3],[-115.4,34.3],[-117.6,34.4]],[-116.4,35.0],2],
+ ['p','Colorado Platosu',[[-114.2,36.6],[-107.4,36.6],[-107.0,35.0],[-108.6,34.1],[-110.6,34.2],[-112.6,34.7],[-113.8,35.4]],[-110.7,35.15],1],
+ ['m','',[[-106.9,36.6],[-104.9,36.6],[-105.2,35.4],[-106.2,35.3]],null,3],
+ ['p','Edwards Platosu',[[-102.4,31.2],[-99.2,31.5],[-98.0,30.6],[-98.3,29.6],[-99.6,29.45],[-100.9,29.6],[-102.0,30.1]],[-100.5,30.7],1],
+ ['l','Llano Estacado',[[-104.0,35.2],[-101.0,35.4],[-100.6,33.0],[-101.8,31.9],[-103.6,32.2],[-104.0,33.6]],[-102.4,33.8],2],
+ ['m','Big Bend',[[-104.6,30.5],[-103.0,30.4],[-102.5,29.3],[-103.2,28.9],[-104.2,29.3]],[-103.5,29.75],2],
+ ['l','Çalı ovası',[[-100.5,28.9],[-98.4,29.4],[-97.3,28.6],[-97.3,27.3],[-97.2,25.8],[-98.6,25.7],[-99.8,26.6]],[-98.75,27.15],2],
+ ['l','Körfez kıyı ovası',[[-97.3,28.6],[-95.8,29.6],[-94.0,30.2],[-93.6,29.6],[-95.0,28.8],[-97.0,27.4]],[-95.5,29.25],2],
+ ['l','',[[-99.4,25.6],[-97.2,25.8],[-97.6,23.8],[-98.2,22.4],[-98.8,22.6],[-99.2,24.2]],null,3]
+];
+const NUECES=[[-100.0,29.95],[-100.02,29.6],[-99.95,29.2],[-99.85,28.9],[-99.75,28.65],[-99.5,28.5],[-99.23,28.43],[-98.85,28.4],[-98.5,28.42],[-98.18,28.46],[-97.95,28.15],[-97.85,28.0],[-97.62,27.87],[-97.45,27.85]];
+const GILA=[[-108.6,33.0],[-109.3,32.85],[-109.71,32.83],[-110.5,33.17],[-111.39,33.03],[-112.0,33.15],[-112.3,33.38],[-112.72,32.95],[-113.03,33.08],[-113.7,32.85],[-114.37,32.75],[-114.6,32.72]];
+const RIVERS=[
+ [[-106.6,35.6],[-106.65,35.08],[-106.88,34.06],[-107.25,33.13],[-106.95,32.6],[-106.78,32.3],[-106.55,31.85],[-106.45,31.75],[-106.1,31.42],[-105.6,31.02],[-105.0,30.68],[-104.68,30.14],[-104.37,29.56],[-103.78,29.26],[-103.6,29.17],[-103.2,28.98],[-102.95,29.18],[-102.8,29.45],[-102.5,29.75],[-101.9,29.8],[-101.56,29.81],[-101.2,29.55],[-100.95,29.36],[-100.5,28.71],[-100.1,28.2],[-99.51,27.5],[-99.3,27.0],[-99.1,26.55],[-98.8,26.38],[-98.27,26.09],[-97.9,26.05],[-97.5,25.88],[-97.15,25.95]],
+ NUECES,GILA,
+ [[-105.7,35.6],[-104.7,34.5],[-104.4,33.4],[-104.2,32.4],[-103.6,31.6],[-103.49,31.42],[-102.6,30.8],[-101.9,30.2],[-101.4,29.7]],
+ [[-114.74,36.0],[-114.6,35.1],[-114.61,34.84],[-114.29,34.15],[-114.55,33.6],[-114.65,33.0],[-114.62,32.72],[-114.8,32.3],[-114.85,31.8],[-114.8,31.5]],
+ [[-107.0,27.6],[-106.0,27.9],[-105.4,28.2],[-105.2,28.9],[-104.7,29.3],[-104.4,29.56]]
+];
+const RIVLBL=[[[-105.15,30.75],'Río Bravo','w',1],[[-114.5,34.25],'Colorado','e',2],[[-103.95,32.0],'Pecos','e',2],[[-105.6,28.15],'Conchos','s',2]];
+const ROADS=[
+ ['I-10',[[-118.24,34.05],[-117.2,34.05],[-116.55,33.83],[-116.2,33.72],[-114.6,33.61],[-112.07,33.45],[-111.75,32.88],[-110.97,32.22],[-110.29,31.97],[-109.83,32.25],[-108.71,32.35],[-107.76,32.27],[-106.78,32.31],[-106.49,31.76],[-104.83,31.04],[-102.88,30.89],[-101.2,30.71],[-99.77,30.49],[-98.49,29.42],[-95.37,29.76],[-94.1,30.08],[-93.2,30.2]],[-102.6,30.85]],
+ ['I-35',[[-99.49,27.53],[-99.23,28.44],[-99.09,28.89],[-98.49,29.42],[-98.12,29.7],[-97.74,30.27],[-97.34,31.1],[-97.15,31.55],[-96.8,32.78],[-97.1,33.6]],[-97.95,29.95]],
+ ['I-8',[[-117.16,32.72],[-115.56,32.79],[-114.62,32.69],[-112.72,32.95],[-111.75,32.88]],[-113.6,32.82]],
+ ['I-19',[[-110.94,31.34],[-110.97,32.22]],null],
+ ['I-25',[[-106.78,32.31],[-107.25,33.13],[-106.88,34.06],[-106.65,35.08],[-105.94,35.69],[-104.5,37.0]],[-106.95,33.6]],
+ ['I-20',[[-104.2,31.06],[-103.49,31.42],[-102.37,31.85],[-102.08,32.0],[-99.73,32.45],[-97.33,32.75]],[-100.9,32.25]],
+ ['US-77',[[-97.5,25.9],[-97.7,26.19],[-97.86,27.52],[-97.4,27.8],[-97.0,28.8],[-95.37,29.76]],[-97.2,28.3]],
+ ['I-5',[[-117.16,32.72],[-117.38,33.2],[-117.9,33.75],[-118.24,34.05]],null],
+ ['US-90',[[-104.37,29.56],[-104.1,30.0],[-104.02,30.31],[-104.5,30.65],[-104.83,31.04]],null],
+ ['85D',[[-100.32,25.69],[-100.0,26.3],[-99.75,26.9],[-99.51,27.48]],[-100.05,26.4]],
+ ['57',[[-101.0,25.43],[-101.42,26.9],[-100.9,27.9],[-100.52,28.7]],[-101.25,27.2]],
+ ['45',[[-106.07,28.63],[-106.3,29.6],[-106.42,31.69]],[-106.3,29.9]],
+ ['15',[[-110.96,29.07],[-110.95,30.0],[-110.94,31.31]],[-110.95,30.15]],
+ ['40',[[-100.32,25.69],[-99.4,25.9],[-98.28,26.09]],null]
+];
+const CITIES=[
+ ['Los Angeles',-118.24,34.05,'n',1],['San Diego',-117.16,32.72,'w',1],['Phoenix',-112.07,33.45,'n',1],['Tucson',-110.97,32.22,'e',1],['El Paso',-106.49,31.76,'n',1],['Albuquerque',-106.65,35.08,'e',2],['San Antonio',-98.49,29.42,'e',1],['Austin',-97.74,30.27,'e',2],['Houston',-95.37,29.76,'n',1],['Dallas',-96.8,32.78,'e',1],['Corpus Christi',-97.4,27.8,'e',1],['Laredo',-99.5,27.53,'w',1],['Brownsville',-97.5,25.93,'e',2],['McAllen',-98.23,26.2,'e',3],['Cotulla',-99.23,28.44,'w',3],['Uvalde',-99.79,29.21,'n',3],['Del Rio',-100.9,29.36,'n',3],['Eagle Pass',-100.5,28.71,'n',3],['Yuma',-114.62,32.69,'n',2],['El Centro',-115.56,32.79,'n',3],['Van Horn',-104.83,31.04,'n',2],['Marfa',-104.02,30.31,'e',3],['Las Cruces',-106.78,32.31,'w',3],['Benson',-110.29,31.97,'e',3],['Victoria',-97.0,28.8,'e',3],['Killeen',-97.73,31.12,'w',3],['Alice',-98.07,27.75,'w',3],
+ ['Tijuana',-117.04,32.51,'s',2],['Mexicali',-115.45,32.62,'s',2],['Hermosillo',-110.96,29.07,'w',1],['Nogales',-110.94,31.31,'w',2],['Cd. Juárez',-106.42,31.69,'w',1],['Chihuahua',-106.07,28.63,'w',1],['Ojinaga',-104.41,29.55,'w',2],['Torreón',-103.41,25.54,'s',2],['Saltillo',-101.0,25.43,'s',2],['Monterrey',-100.32,25.69,'s',1],['Nuevo Laredo',-99.52,27.47,'s',3],['Piedras Negras',-100.52,28.69,'w',2],['Reynosa',-98.28,26.08,'s',2],['Matamoros',-97.5,25.87,'s',2],['Agua Prieta',-109.55,31.33,'s',3],['San Luis R. C.',-114.77,32.46,'s',3]
+];
+const BASES=[
+ ['Fort Bliss (1. Zırhlı)',-106.4,31.82,'e',1],['Fort Hood (III. Kolordu)',-97.78,31.14,'e',1],['Pendleton (I MEF)',-117.42,33.38,'w',1],['',-117.13,32.68,'e',9],['JBSA',-98.58,29.38,'s',3],['Laughlin',-100.78,29.36,'s',3],['NAS Kingsville',-97.81,27.5,'w',2],['',-97.29,27.69,'e',9],['Davis-Monthan',-110.88,32.17,'s',2],['Fort Huachuca',-110.35,31.55,'e',2],['Luke',-112.38,33.54,'w',2],['',-114.6,32.66,'e',9],['29 Palms',-116.06,34.23,'e',2],['Fort Irwin',-116.68,35.26,'e',3],['Holloman',-106.1,32.85,'e',2],['',-106.6,35.04,'e',9],['Dyess',-99.85,32.42,'e',2],['Fort Sill',-98.4,34.65,'e',2],['Goodfellow',-100.4,31.43,'e',3],['Fort Worth (F-35 üretimi)',-97.44,32.77,'w',2]
+];
+const AXES=[
+ ['ÁGUILA',[[-99.75,26.9],[-99.51,27.45],[-99.45,27.9],[-99.23,28.43],[-99.12,28.85]],8,null,[-99.9,26.7],'w','H1'],
+ ['',[[-100.7,28.2],[-100.5,28.72],[-100.0,28.62],[-99.85,28.95]],4,null,null,null,null],
+ ['JAGUAR',[[-97.65,25.6],[-97.5,25.92],[-97.7,26.2],[-97.78,26.6],[-97.85,27.2],[-97.6,27.65]],6,null,[-97.3,26.35],'e','H2'],
+ ['',[[-98.5,25.85],[-98.25,26.15],[-98.15,26.7],[-98.1,27.3],[-98.05,27.7]],4,null,null,null,null],
+ ['CÓNDOR',[[-110.95,30.6],[-110.94,31.33],[-110.98,31.85],[-111.05,32.3]],5,null,[-110.78,30.45],'e','H3'],
+ ['',[[-109.6,30.9],[-109.55,31.34],[-109.95,31.7],[-110.25,31.95]],3.5,null,null,null,null],
+ ['COYOTE',[[-114.85,32.1],[-114.77,32.46],[-114.62,32.72]],4,null,[-114.5,32.25],'e','H4'],
+ ['PUMA',[[-104.6,29.3],[-104.37,29.56],[-104.05,30.05],[-104.02,30.31],[-104.5,30.68],[-104.8,30.98]],3.5,'7 5',[-104.0,30.0],'e','H5'],
+ ['ESPEJO',[[-116.95,32.3],[-117.05,32.55],[-117.12,32.82]],3,'5 4',[-116.95,32.2],'s',null]
+];
+const HOSTILE=[
+ ['III. Kolordu (beklenen)',[[-97.78,31.0],[-97.74,30.27],[-98.12,29.7],[-98.49,29.42],[-98.95,28.95]],4.5,[-97.55,30.6],'e',2],
+ ['1. Zırhlı doğuya',[[-106.2,31.7],[-105.6,31.35],[-105.05,31.08]],3,[-105.6,31.45],'n',3],
+ ['I MEF güneye',[[-117.42,33.3],[-117.2,32.95],[-117.08,32.62]],3,[-117.25,33.1],'e',3]
+];
+const UNITS=[[[-100.0,26.2],'XXXX','1. Ordu','e',1],[[-111.4,29.5],'XXXX','2. Ordu','w',1],[[-105.0,29.25],'X','PUMA GK','w',2],[[-103.0,25.95],'XXX','Muz Kalkanı yedeği','e',2]];
+const CORR=[[1,-116.6,32.45],[2,-115.45,32.3],[3,-110.55,31.0],[4,-107.15,31.45],[5,-103.6,28.95],[6,-99.1,27.15],[7,-97.8,25.45]];
+const PL_N=[[-101.0,29.48],[-100.5,29.85]].concat(NUECES);
+const PL_G=[[-106.6,32.37],[-108.2,32.37]].concat(GILA);
+const BAL=[[-100.9,29.35],[-99.8,29.3],[-98.9,29.5],[-98.4,29.65],[-97.95,30.15],[-97.7,30.5],[-97.35,31.1],[-97.1,31.6]];
+const INS=[[-100.95,29.25],[-99.6,29.1],[-98.6,28.75],[-97.55,28.2],[-97.25,26.05],[-98.3,26.15],[-99.2,26.65],[-100.1,27.9],[-100.6,28.7]];
+const VIEWS={all:[-119.3,35.3,-94.6,24.9],west:[-117.6,34.0,-108.2,30.3],center:[-107.6,32.3,-101.9,28.7],east:[-101.7,31.6,-96.3,25.5]};
+let view=window.innerWidth<600?'east':'all';
+
+function theaterLayers({P,path,lvl,h}){
+ const sh=p=>p<=lvl;
+ let ter='',riv='',rd='',pl='',us='',ax='',top='';
+ for(const [t,name,ring,lp,pr] of ZONES){const g=poly(ring);const d=path(g);if(!d)continue;ter+=`<path class="zb" d="${d}"/><path class="z-${t}" d="${d}"/>`;if(name&&lp&&sh(pr))top+=h.T(lp,name,'c','tr');}
+ for(const r of RIVERS)riv+=`<path class="riv" d="${path(LS(r))||''}"/>`;
+ for(const [c,t,dd,p] of RIVLBL)if(sh(p))riv+=h.T(c,t,dd,'sl');
+ for(const [n,c,lp] of ROADS){rd+=`<path class="rd" d="${path(LS(c))||''}"/>`;if(lp&&sh(n.length>3?1:2)){const p=P(lp);if(p){const w=n.length*7.5+10;rd+=`<g class="sh"><rect x="${R(p[0]-w/2)}" y="${R(p[1]-9)}" width="${w}" height="18" rx="3"/><text x="${R(p[0])}" y="${R(p[1]+4.5)}" text-anchor="middle">${n}</text></g>`;}}}
+ if(stateMesh)rd=`<path class="st" d="${path(stateMesh)||''}"/>`+rd;
+ pl+=`<path class="ins" d="${path(poly(INS))||''}"/>`;
+ if(sh(2))pl+=h.T([-100.2,27.55],'İç destek ağı','w','al');
+ pl+=`<path class="bal" d="${path(LS(BAL))||''}"/>`;
+ pl+=`<path class="pl" d="${path(LS(PL_N))||''}"/><path class="pl" d="${path(LS(PL_G))||''}"/>`;
+ const pn=h.pts(PL_N);for(const [x,y,ux,uy] of resample(pn,15)){const cx=x+uy*7,cy=y-ux*7;pl+=`<path class="obs" d="M${R(cx-3)},${R(cy-3)}l6,6m0,-6l-6,6"/>`;}
+ pl+=h.T([-100.4,29.95],'FH NUECES','n','pll')+h.T([-113.4,33.0],'FH GİLA','n','pll');
+ if(sh(3))pl+=h.T([-98.95,29.6],'Balcones kayalığı','n','tr');
+ if(sh(2))pl+=h.T([-109.6,31.33],'Güçlendirilmiş sur hattı','s','al');
+ for(const [n,lo,la,d,p] of BASES){us+=h.dia([lo,la]);if(n&&sh(p))us+=h.T([lo,la],n,d,'hl');}
+ for(const [n,c,w,lp,d,p] of HOSTILE){us+=h.arrow(c,w,'hx','6 4');if(sh(p))us+=h.T(lp,n,d,'hl');}
+ const ep=P([-106.42,31.8]);if(ep)ax+=`<circle cx="${R(ep[0])}" cy="${R(ep[1])}" r="20" class="ringh" style="stroke:var(--fr)"/>`;
+ ax+=h.T([-106.42,31.36],'TESPİT','s','al');
+ for(const [n,c,w,dash] of AXES){ax+=h.arrow(c,w,'ax',dash);}
+ for(const [n,c,w,dash,lp,d,obj] of AXES){if(n&&lp&&sh(1))ax+=h.T(lp,n,d,'al');if(obj&&sh(2))ax+=h.tag(c[c.length-1],obj,'obj');}
+ for(const [c,e,n,d,p] of UNITS){ax+=h.unit(c,e);if(sh(p))ax+=h.T([c[0]+(d==='e'?0.12:-0.12),c[1]],n,d,'al');}
+ ax+=h.star([-100.32,25.69]);
+ for(const [n,lo,la] of CORR){const p=P([lo,la]);if(p)ax+=`<g class="cor"><circle cx="${R(p[0])}" cy="${R(p[1])}" r="9"/><text x="${R(p[0])}" y="${R(p[1]+4.5)}" text-anchor="middle">${n}</text></g>`;}
+ let cit='';for(const [n,lo,la,d,p] of CITIES){if(!sh(p))continue;cit+=h.dot([lo,la],p===1?3.4:2.6)+h.T([lo,la],n,d,'lb');}
+ if(sh(1))cit+=h.T([-104.6,34.35],'ABD','c','cn')+h.T([-106.6,30.3],'MEKSİKA','c','cn');
+ return `<g class="L-ter">${ter}</g><path class="bmx" d="${path(mxMesh)||''}"/><g class="L-riv">${riv}</g><g class="L-rd">${rd}</g><g class="L-pl">${pl}</g><g class="L-ter">${top}</g>${cit}<g class="L-us">${us}</g><g class="L-ax">${ax}</g>`;
+}
+const elT=document.getElementById('mTheater');
+const svgT=elT.querySelector('svg');
+let zt=d3.zoomIdentity,renderedZ=d3.zoomIdentity,zTimer=0,projT=null;
+let tool='pan',color='fr',width=5,dashed=false;
+const drawT=makeMap(elT,{
+ proj:()=>{const v=VIEWS[view];return d3.geoConicConformal().parallels([27,34]).rotate([-(v[0]+v[2])/2,0]);},
+ fit:()=>{const v=VIEWS[view];return box(v[0],v[1],v[2],v[3]);},
+ get center(){const v=VIEWS[view];return [(v[0]+v[2])/2,(v[1]+v[3])/2];},
+ cls:f=>f.id==='MEX'?'k-co2':f.id==='USA'?'k-us':'k-ot',
+ zoom:()=>zt,
+ wrap:s=>`<g id="tView">${s}<g id="tAnn"></g></g><g id="tTmp"></g>`,
+ onDraw:p=>{projT=p;renderedZ=zt;renderAnn();},
+ layers:theaterLayers
+});
+const zoomB=d3.zoom().scaleExtent([0.6,16])
+ .filter(ev=>ev.type==='wheel'?(ev.ctrlKey||ev.metaKey):(tool==='pan'&&!ev.button))
+ .on('zoom',ev=>{zt=ev.transform;const g=document.getElementById('tView');if(g){const r=zt.k/renderedZ.k;g.setAttribute('transform',`translate(${R(zt.x-renderedZ.x*r)},${R(zt.y-renderedZ.y*r)}) scale(${r})`);}clearTimeout(zTimer);zTimer=setTimeout(drawT,170);});
+d3.select(svgT).call(zoomB).on('dblclick.zoom',null);
+const resetZoom=()=>d3.select(svgT).call(zoomB.transform,d3.zoomIdentity);
+document.getElementById('zin').addEventListener('click',()=>d3.select(svgT).transition().duration(250).call(zoomB.scaleBy,1.6));
+document.getElementById('zout').addEventListener('click',()=>d3.select(svgT).transition().duration(250).call(zoomB.scaleBy,1/1.6));
+document.getElementById('zreset').addEventListener('click',resetZoom);
+for(const b of document.querySelectorAll('#views button')){b.setAttribute('aria-pressed',b.dataset.v===view);b.addEventListener('click',()=>{view=b.dataset.v;for(const o of document.querySelectorAll('#views button'))o.setAttribute('aria-pressed',o===b);resetZoom();drawT();});}
+for(const b of document.querySelectorAll('#layers button'))b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);elT.classList.toggle('off-'+b.dataset.l,!on);});
+
+/* ---------- çizim katmanı ---------- */
+const ANN_KEY='nueces-cizim-v1';
+const CV={fr:'var(--fr)',ho:'var(--ho)',ne:'var(--ne)',am:'var(--am)',ink:'var(--ink)'};
+const TYPES=new Set(['arrow','line','area','text','mark']);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okPt=p=>Array.isArray(p)&&p.length===2&&isFinite(p[0])&&isFinite(p[1])&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90;
+function clean(list){
+ if(!Array.isArray(list))return [];
+ const out=[];
+ for(const a of list.slice(0,500)){
+  if(!a||!TYPES.has(a.t)||!CV[a.c])continue;
+  if(a.t==='text'||a.t==='mark'){if(!okPt(a.p))continue;const o={t:a.t,c:a.c,p:[+a.p[0],+a.p[1]]};if(a.t==='text'){if(typeof a.s!=='string'||!a.s.trim())continue;o.s=a.s.slice(0,80);}out.push(o);continue;}
+  if(!Array.isArray(a.pts))continue;const pts=a.pts.filter(okPt).slice(0,400).map(p=>[+p[0],+p[1]]);
+  if(pts.length<(a.t==='area'?3:2))continue;
+  out.push({t:a.t,c:a.c,w:[3,5,8].includes(a.w)?a.w:5,d:!!a.d,pts});
+ }
+ return out;
+}
+let ann=[];try{ann=clean(JSON.parse(localStorage.getItem(ANN_KEY)||'[]'));}catch(e){ann=[];}
+const hist=[];
+const save=()=>{try{localStorage.setItem(ANN_KEY,JSON.stringify(ann));}catch(e){}};
+const commit=next=>{hist.push(JSON.stringify(ann));if(hist.length>60)hist.shift();ann=next;save();renderAnn();};
+const lineGen=d3.line().curve(d3.curveCatmullRom.alpha(.5));
+const areaGen=d3.line().curve(d3.curveCatmullRomClosed.alpha(.5));
+function strokeSVG(pts,a,col){
+ const w=a.w||5,dash=a.d?` stroke-dasharray="${R(w*2.2)} ${R(w*1.5)}"`:'';
+ if(a.t==='area'){const d=areaGen(pts);return `<path d="${d}" style="fill:${col};fill-opacity:.16;stroke:${col}" stroke-width="${Math.max(2,w-2)}"${dash}/><path d="${d}" class="hit"/>`;}
+ let q=pts,head='';
+ if(a.t==='arrow'){
+  const n=pts.length,b=pts[n-1];let k=n-2;while(k>0&&Math.hypot(b[0]-pts[k][0],b[1]-pts[k][1])<16)k--;
+  const p0=pts[k],ang=Math.atan2(b[1]-p0[1],b[0]-p0[0]),hl=Math.max(13,w*2.6),hw=Math.max(8,w*1.7),cx=Math.cos(ang),sy=Math.sin(ang);
+  q=pts.slice(0,k+1).concat([[b[0]-cx*hl*.7,b[1]-sy*hl*.7]]);
+  const l=[b[0]-cx*hl-sy*hw,b[1]-sy*hl+cx*hw],r=[b[0]-cx*hl+sy*hw,b[1]-sy*hl-cx*hw];
+  head=`<path d="M${R(b[0])},${R(b[1])}L${R(l[0])},${R(l[1])}L${R(r[0])},${R(r[1])}Z" style="fill:${col};stroke:var(--bg);stroke-width:1"/>`;
+ }
+ const d=lineGen(q);
+ return `<path d="${d}" class="ahalo" stroke-width="${w+4}"/><path d="${d}" style="stroke:${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"${dash}/>${head}<path d="${d}" class="hit"/>`;
+}
+function annSVG(a,i){
+ const col=CV[a.c]||CV.fr;
+ if(a.t==='text'||a.t==='mark'){
+  const p=projT(a.p);if(!p||!isFinite(p[0]))return '';const [x,y]=p;
+  if(a.t==='text')return `<g class="an" data-i="${i}"><text x="${R(x)}" y="${R(y)}" class="atx" style="fill:${col}">${esc(a.s)}</text></g>`;
+  let sh;
+  if(a.c==='fr')sh=`<rect x="${R(x-12)}" y="${R(y-7.5)}" width="24" height="15" style="fill:var(--frt);stroke:${col};stroke-width:2"/><path d="M${R(x-12)},${R(y-7.5)}l24,15m0,-15l-24,15" style="stroke:${col};stroke-width:1.5"/>`;
+  else if(a.c==='ho')sh=`<path d="M${R(x)},${R(y-8)}L${R(x+8)},${R(y)}L${R(x)},${R(y+8)}L${R(x-8)},${R(y)}Z" style="fill:var(--hot);stroke:${col};stroke-width:2.2"/>`;
+  else sh=`<circle cx="${R(x)}" cy="${R(y)}" r="9" style="fill:${col};fill-opacity:.22;stroke:${col};stroke-width:2.2"/><circle cx="${R(x)}" cy="${R(y)}" r="2.6" style="fill:${col}"/>`;
+  return `<g class="an" data-i="${i}">${sh}</g>`;
+ }
+ const pts=a.pts.map(c=>projT(c)).filter(p=>p&&isFinite(p[0]));if(pts.length<2)return '';
+ return `<g class="an" data-i="${i}">${strokeSVG(pts,a,col)}</g>`;
+}
+function renderAnn(){const g=document.getElementById('tAnn');if(g&&projT)g.innerHTML=ann.map(annSVG).join('');const c=document.getElementById('annCount');if(c)c.textContent=ann.length?`${ann.length} çizim`:'Çizim yok';}
+function simplify(pts,eps){
+ if(pts.length<3)return pts;
+ const d2=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;if(!L)return Math.hypot(p[0]-a[0],p[1]-a[1]);let t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);};
+ let idx=0,dm=0;for(let i=1;i<pts.length-1;i++){const d=d2(pts[i],pts[0],pts[pts.length-1]);if(d>dm){dm=d;idx=i;}}
+ if(dm>eps){const l=simplify(pts.slice(0,idx+1),eps),r=simplify(pts.slice(idx),eps);return l.slice(0,-1).concat(r);}
+ return [pts[0],pts[pts.length-1]];
+}
+const loc=e=>{const r=svgT.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
+const geo=p=>{const g=projT&&projT.invert(p);return g&&isFinite(g[0])&&isFinite(g[1])?[Math.round(g[0]*1e4)/1e4,Math.round(g[1]*1e4)/1e4]:null;};
+let cur=null;
+const tmp=()=>document.getElementById('tTmp');
+function drawTmp(){
+ const g=tmp();if(!g)return;if(!cur){g.innerHTML='';return;}
+ const col=CV[color];
+ if(cur.pts.length<2){g.innerHTML=`<circle cx="${R(cur.pts[0][0])}" cy="${R(cur.pts[0][1])}" r="${width/2+1}" style="fill:${col}"/>`;return;}
+ g.innerHTML=strokeSVG(cur.pts,{t:tool,w:width,d:dashed},col);
+}
+svgT.addEventListener('pointerdown',e=>{
+ if(tool==='pan'||!projT||e.button>0)return;
+ const p=loc(e);
+ if(tool==='erase'){const g=e.target.closest&&e.target.closest('.an');if(g){const i=+g.dataset.i;const next=ann.slice();next.splice(i,1);commit(next);}return;}
+ e.preventDefault();
+ if(tool==='text')return;
+ if(tool==='mark'){const g=geo(p);if(g)commit(ann.concat([{t:'mark',c:color,p:g}]));return;}
+ cur={pts:[p],straight:e.shiftKey};try{svgT.setPointerCapture(e.pointerId);}catch(_){}
+ drawTmp();
+});
+svgT.addEventListener('pointermove',e=>{
+ if(!cur)return;const p=loc(e);
+ if(e.shiftKey||cur.straight)cur.pts=[cur.pts[0],p];
+ else{const l=cur.pts[cur.pts.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>=4)cur.pts.push(p);}
+ drawTmp();
+});
+const finish=()=>{
+ if(!cur)return;const raw=cur.pts;cur=null;drawTmp();
+ let len=0;for(let i=1;i<raw.length;i++)len+=Math.hypot(raw[i][0]-raw[i-1][0],raw[i][1]-raw[i-1][1]);
+ if(len<12)return;
+ const pts=simplify(raw,1.8).map(geo).filter(Boolean);
+ if(pts.length<(tool==='area'?3:2))return;
+ commit(ann.concat([{t:tool,c:color,w:width,d:dashed,pts}]));
+};
+svgT.addEventListener('pointerup',finish);
+svgT.addEventListener('click',e=>{if(tool==='text'&&projT){e.preventDefault();openText(loc(e));}});
+svgT.addEventListener('pointercancel',()=>{cur=null;drawTmp();});
+const tin=document.getElementById('tinput');let tinAt=null;
+let tinOpened=0;
+function openText(p){if(!tin.hidden)closeText(true);tinAt=p;tinOpened=Date.now();tin.hidden=false;tin.value='';tin.style.left=Math.max(0,Math.min(p[0],elT.clientWidth-200))+'px';tin.style.top=Math.max(0,p[1]-20)+'px';tin.focus();}
+function closeText(keep){if(tin.hidden)return;const v=tin.value.trim();tin.hidden=true;if(keep&&v&&tinAt){const g=geo(tinAt);if(g)commit(ann.concat([{t:'text',c:color,p:g,s:v.slice(0,80)}]));}tinAt=null;}
+tin.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();closeText(true);}else if(e.key==='Escape'){closeText(false);}});
+tin.addEventListener('blur',()=>{if(Date.now()-tinOpened<250){setTimeout(()=>tin.focus(),0);return;}closeText(true);});
+const HINT={
+ pan:'Gezin: sürükleyerek kaydır. Yakınlaştırmak için sağ üstteki + ve − düğmeleri, Ctrl + tekerlek, trackpad\'de ya da telefonda iki parmak.',
+ arrow:'Ok: basılı tutup çiz, bıraktığın yerde ok başı olur. Shift basılıyken düz çizer.',
+ line:'Çizgi: basılı tutup çiz; savunma hattı, faz hattı, sınır için. Shift basılıyken düz çizer.',
+ area:'Alan: basılı tutup bölgenin çevresini çiz; şekil kendiliğinden kapanır.',
+ text:'Metin: haritaya dokun, yaz, Enter. En fazla 80 karakter.',
+ mark:'İşaret: dokunduğun yere sembol koyar. Mavide dost birlik, kırmızıda düşman, diğer renklerde hedef işareti.',
+ erase:'Silgi: silmek istediğin çizime dokun.'
+};
+const hint=document.getElementById('hint');
+function setTool(t){tool=t;for(const b of document.querySelectorAll('#tools button'))b.setAttribute('aria-pressed',b.dataset.t===t);elT.classList.toggle('mode-draw',t!=='pan'&&t!=='erase');elT.classList.toggle('mode-erase',t==='erase');hint.textContent=HINT[t];if(t!=='text')closeText(true);}
+for(const b of document.querySelectorAll('#tools button'))b.addEventListener('click',()=>setTool(b.dataset.t));
+for(const b of document.querySelectorAll('#colors button'))b.addEventListener('click',()=>{color=b.dataset.c;for(const o of document.querySelectorAll('#colors button'))o.setAttribute('aria-pressed',o===b);});
+for(const b of document.querySelectorAll('#widths button[data-w]'))b.addEventListener('click',()=>{width=+b.dataset.w;for(const o of document.querySelectorAll('#widths button[data-w]'))o.setAttribute('aria-pressed',o===b);});
+const dashB=document.getElementById('dashB');dashB.addEventListener('click',()=>{dashed=!dashed;dashB.setAttribute('aria-pressed',dashed);});
+document.getElementById('undoB').addEventListener('click',()=>{if(!hist.length)return;ann=clean(JSON.parse(hist.pop()));save();renderAnn();});
+const clearB=document.getElementById('clearB');let clearArm=0;
+clearB.addEventListener('click',()=>{if(!ann.length)return;if(Date.now()-clearArm<3000){clearArm=0;clearB.textContent='Temizle';commit([]);}else{clearArm=Date.now();clearB.textContent='Emin misin?';setTimeout(()=>{if(clearArm)clearB.textContent='Temizle';clearArm=0;},3000);}});
+const expB=document.getElementById('expB');
+expB.addEventListener('click',async()=>{const old='Çizimleri kopyala';try{await navigator.clipboard.writeText(JSON.stringify(ann));expB.textContent='Kopyalandı';}catch(e){const ta=document.getElementById('impT');document.getElementById('impP').hidden=false;ta.value=JSON.stringify(ann);ta.select();expB.textContent='Kutudan kopyalayın';}setTimeout(()=>{expB.textContent=old;},2200);});
+document.getElementById('impB').addEventListener('click',()=>{const pnl=document.getElementById('impP');pnl.hidden=!pnl.hidden;if(!pnl.hidden)document.getElementById('impT').focus();});
+document.getElementById('impGo').addEventListener('click',()=>{const ta=document.getElementById('impT'),msg=document.getElementById('impMsg');let list;try{list=clean(JSON.parse(ta.value));}catch(e){msg.textContent='Metin okunamadı. Kopyalanan çizim metnini olduğu gibi yapıştırın.';return;}if(!list.length){msg.textContent='Metinde çizim bulunamadı.';return;}commit(ann.concat(list));msg.textContent=list.length+' çizim eklendi.';ta.value='';});
+setTool('pan');
+
+/* ---------- dünya ittifak haritası ---------- */
+makeMap(document.getElementById('mWorld'),{
+ proj:()=>d3.geoNaturalEarth1().rotate([25,0]),
+ fit:()=>({type:'Sphere'}),
+ sphere:true,
+ center:[-25,10],
+ layers:({lvl,h})=>{
+  const L=[['ABD',-100,40],['MEKSİKA',-103,23],['KOLOMBİYA',-73,4],['BREZİLYA',-52,-10],['PAKİSTAN',69,29],['AFGANİSTAN',65,34.5],['HİNDİSTAN',79,22],['ÇİN',103,34],['RUSYA',95,62]];
+  let s='';
+  if(lvl>=1)for(const [n,lo,la] of L)s+=h.T([lo,la],n,'c','cn');
+  else for(const [n,lo,la] of L.filter(x=>['ABD','MEKSİKA','BREZİLYA','PAKİSTAN'].includes(x[0])))s+=h.T([lo,la],n,'c','cn');
+  s+=h.star([-79.68,9.08]);
+  return s;
+ }
+});
+
+/* ---------- Körfez ve Karayip ---------- */
+makeMap(document.getElementById('mCar'),{
+ proj:()=>d3.geoMercator(),
+ fit:()=>box(-100,31,-59.5,7.5),
+ center:[-80,20],
+ layers:({path,lvl,h})=>{
+  const sh=p=>p<=lvl+1;
+  let s='';
+  const RINGS=[[[-86.9,21.1],2.0],[[-84.3,22.2],2.0],[[-74.5,20.0],1.6],[[-68.6,18.6],1.4],[[-79.7,9.1],1.8]];
+  for(const [c,r] of RINGS)s+=`<path class="ring" d="${path(d3.geoCircle().center(c).radius(r)())||''}"/>`;
+  for(const c of [[-86.8,25.7],[-77,15.2]])s+=`<path class="ringh" style="stroke:var(--fr)" d="${path(d3.geoCircle().center(c).radius(1.7)())||''}"/>`;
+  s+=h.T([-86.8,25.7],'denizaltı devriyesi','c','al')+h.T([-77,15.2],'denizaltı devriyesi','c','al');
+  s+=h.arrow([[-89.5,28.6],[-93.5,26.3],[-96.6,23.2],[-97.4,22.5]],4,'hx','6 4');
+  s+=h.arrow([[-88.8,28.3],[-91.6,23.8],[-95.0,20.1],[-95.85,19.4]],4,'hx','6 4');
+  s+=h.arrow([[-68.5,30.4],[-71.5,25.0],[-73.4,20.7]],4,'hx','6 4');
+  s+=h.T([-93.6,26.6],'ABD amfibi','w','hl')+h.T([-91.3,22.6],'1847 rotası','w','hl')+h.T([-68.5,30.4],'2. Filo, Norfolk\'tan','e','hl');
+  for(const [c,n] of [[[-97.86,22.25],'Tampico'],[[-96.13,19.2],'Veracruz']]){s+=h.unit(c,'X')+h.T([c[0],c[1]-0.45],n,'s','al');}
+  s+=h.unit([-90.5,15.4],'XX')+h.T([-90.2,16.6],'Kolombiya Guatemala grubu','n','al');
+  const US_B=[[[-81.69,24.58],'Key West','n',1],[[-82.52,27.85],'MacDill','e',1],[[-81.42,30.39],'Mayport','e',1],[[-87.32,30.35],'Pensacola','n',1],[[-80.35,25.82],'SOUTHCOM','e',2],[[-75.15,19.9],'Guantánamo','s',1],[[-66.12,18.41],'Porto Riko','e',1],[[-87.62,14.38],'Soto Cano','e',1],[[-68.96,12.19],'Curaçao (NL)','n',2]];
+  for(const [c,n,d,p] of US_B){s+=h.dia(c);if(sh(p))s+=h.T(c,n,d,'hl');}
+  s+=h.dia([-75.5,10.4],'adi')+h.T([-75.5,10.4],'Cartagena: Türk üssü','w','aml');
+  s+=h.dia([-66.9,10.5],'gdi')+h.T([-66.9,10.5],'Venezuela: Brezilya denetiminde','s','gl');
+  const CK=[[[-86.6,21.2],'Yucatán Kanalı','w'],[[-80.8,24.05],'Florida Boğazı','e'],[[-73.7,20.4],'Windward','e'],[[-67.9,18.0],'Mona','s'],[[-79.7,9.1],'Panama Kanalı','s']];
+  for(const [c,n,d] of CK)s+=h.T(c,n,d,'al');
+  s+=h.star([-79.68,9.08]);
+  if(sh(1))s+=h.T([-91.5,27.4],'Meksika Körfezi','c','sl')+h.T([-71.5,13.4],'Karayip Denizi','c','sl');
+  s+=h.T([-79.2,21.75],'KÜBA','c','cn')+h.T([-74.6,7.9],'KOLOMBİYA','c','cn')+h.T([-99.5,24.2],'MEKSİKA','c','cn');
+  return s;
+ }
+});
+
+/* ---------- Güney Amerika ---------- */
+makeMap(document.getElementById('mSam'),{
+ proj:()=>d3.geoAzimuthalEqualArea().rotate([62,22]),
+ fit:()=>({type:'MultiPoint',coordinates:[[-92,12],[-34,12],[-92,-55.5],[-34,-55.5],[-63,13],[-63,-56]]}),
+ center:[-62,-20],
+ layers:({path,lvl,h})=>{
+  const sh=p=>p<=lvl+1;
+  let s='';
+  s+=`<path class="ringh" style="stroke:var(--fr)" d="${path(d3.geoCircle().center([-80,-22]).radius(4.5)())||''}"/>`;
+  s+=h.T([-80,-22],'Şili ve Peru','c','al')+h.T([-80,-23.6],'gözetleme','c','al');
+  const LINES=[[[-54.1,-31.6],[-55.2,-32.4],[-56.42,-32.82],[-57.43,-33.07],[-58.42,-33.41]],[[-53.7,-27.2],[-55.0,-27.8],[-56.0,-28.6],[-57.1,-29.7],[-57.6,-30.5],[-58.0,-31.4],[-58.2,-32.5],[-58.4,-33.9]],[[-54.6,-24.0],[-54.6,-25.5],[-55.8,-27.4],[-58.6,-27.3]],[[-72.6,8.2],[-72.6,7.3],[-73.1,6.2],[-73.6,4.9],[-74.2,3.6],[-75.0,2.4]]];
+  for(const l of LINES)s+=`<path class="dline" d="${path(LS(l))||''}"/>`;
+  if(sh(1))s+=h.T([-56.6,-33.1],'Río Negro','s','al')+h.T([-58.6,-31.2],'Uruguay N.','w','al')+h.T([-56.6,-27.0],'Paraná','n','al')+h.T([-74.4,3.4],'Doğu Kordillerası','w','al');
+  const BR=[[[-54.6,-30.4],[-55.53,-30.9],[-55.9,-31.8]],[[-56.4,-29.5],[-57.09,-29.71],[-58.0,-29.4]],[[-54.0,-25.6],[-54.61,-25.51],[-55.5,-25.4]],[[-56.8,-19.1],[-57.7,-18.95],[-58.9,-18.4]],[[-69.3,-4.6],[-69.95,-4.2],[-70.6,-3.8]],[[-69.4,0.4],[-70.23,1.25],[-70.9,1.9]],[[-71.4,8.1],[-72.2,7.9],[-72.7,7.6]],[[-70.0,7.0],[-70.76,7.08],[-71.5,6.6]],[[-66.9,6.0],[-67.48,6.19],[-68.3,5.6]]];
+  for(const a of BR)s+=h.arrow(a,3,'gx','6 4');
+  if(sh(1))s+=h.T([-71.4,8.6],'Cúcuta','n','gl')+h.T([-67.0,6.6],'Pto. Carreño','n','gl');
+  const CMD=[[[-51.23,-30.03],'Güney Komutanlığı','e'],[[-54.6,-20.45],'Batı Komutanlığı','e'],[[-60.0,-3.1],'Amazon Komutanlığı','e'],[[-64.5,10.4],'Venezuela: Brezilya denetiminde','n']];
+  for(const [c,n,d] of CMD)s+=h.dia(c,'gdi')+h.T(c,n,d,'gl');
+  for(const c of [[-69.94,-4.2],[-70.23,1.25],[-72.5,7.9]])s+=h.unit(c,'II');
+  const HO=[[[-58.45,-51.82],'Mount Pleasant (BK)','e'],[[-52.65,5.16],'Kourou (Fransa)','e'],[[-59.0,6.4],'Guyana','s']];
+  for(const [c,n,d] of HO)s+=h.dia(c)+h.T(c,n,d,'hl');
+  s+=h.dia([-75.5,10.4],'adi')+h.T([-75.5,10.4],'Cartagena: Türk üssü','w','aml');
+  s+=h.unit([-90.3,-0.7],'II')+h.T([-89.7,-0.7],'Galápagos','e','al');
+  s+=h.T([-52,-11],'BREZİLYA','c','cn')+h.T([-52,-13],'çift taraflı','c','gl');
+  const L=[['ARJANTİN',-65.5,-37,1],['PERU',-75,-9.5,1],['BOLİVYA',-64.5,-17,1],['KOLOMBİYA',-73.5,2.6,1],['PARAGUAY',-58.6,-22.6,2],['URUGUAY',-56.2,-31.9,2],['EKVADOR',-78.4,-1.4,2]];
+  for(const [n,lo,la,p] of L)if(sh(p))s+=h.T([lo,la],n,'c','cn');
+  s+=h.T([-74.2,-36],'ŞİLİ','w','cn');
+  return s;
+ }
+});
+
+/* ---------- Pakistan ve Afganistan ---------- */
+makeMap(document.getElementById('mSas'),{
+ proj:()=>d3.geoConicConformal().parallels([25,35]).rotate([-70,0]),
+ fit:()=>box(59,38.2,79.5,22.8),
+ center:[70,30],
+ cls:f=>(f.id==='PAK'||f.id==='AFG')?'k-co':f.id==='IND'?'k-al':f.id==='CHN'?'k-sim':'k-ot',
+ layers:({lvl,h})=>{
+  let s='';
+  s+=h.arrow([[75.6,31.6],[74.5,31.5]],3.5,'hx','6 4')+h.arrow([[72.0,26.2],[70.4,25.7]],3.5,'hx','6 4')+h.arrow([[75.8,33.7],[74.4,34.0]],3.5,'hx','6 4');
+  s+=h.T([75.9,31.6],'Pencap','e','hl')+h.T([72.2,26.4],'Sind','e','hl')+h.T([76.0,33.6],'Keşmir','e','hl');
+  s+=h.star([73.05,33.6])+h.T([73.05,33.6],'Ravalpindi','w','al');
+  s+=h.dia([69.17,34.53],'adi')+h.T([69.17,34.53],'Türk üssü','n','aml');
+  s+=h.dot([67.0,24.86])+h.T([67.0,24.86],'Karaçi','w','lb')+h.dot([62.33,25.12])+h.T([62.33,25.12],'Gwadar','s','lb');
+  s+=h.T([69.6,29.0],'PAKİSTAN','c','cn')+h.T([65.2,33.0],'AFGANİSTAN','c','cn')+h.T([77.6,27.2],'HİNDİSTAN','c','cn')+h.T([60.0,31.5],'İRAN','c','cn');
+  if(lvl>=1)s+=h.T([78.4,36.6],'Çin: Japonya ve Tayvan cephesinde','c','aml');
+  return s;
+ }
+});
+
+for(const b of document.querySelectorAll('[data-copy]')){
+ b.addEventListener('click',async()=>{const el=document.getElementById(b.dataset.copy);const old=b.textContent;try{await navigator.clipboard.writeText(el.textContent);b.textContent='Kopyalandı';}catch(e){b.textContent='Seçip kopyalayın';}setTimeout(()=>{b.textContent=old;},1800);});
+}
+}
+</script>
+</body>
+</html>
