@@ -214,6 +214,52 @@ svg text{font-family:Barlow,sans-serif;paint-order:stroke;stroke:var(--bg);strok
 @media(max-width:900px){.top,.g2,.g2r{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr)}.legend{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:600px){.legend,.cols,.phases,.tl{grid-template-columns:minmax(0,1fr)}.dn{grid-template-columns:minmax(0,1fr)}.dn dd{border-top:0;padding-top:0}
 table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.2em;margin-inline-start:-7.6em;color:var(--muted);font-size:13px}.stack td:empty{display:none}.stack td.n{text-align:start}}
+/* yükselti, şehir, ülke kartları */
+.off-ele .L-ele,.off-ct .L-ct{display:none}
+.ele path{fill:var(--contour);stroke:none}
+.ele .e0{fill-opacity:.085}.ele .e1{fill-opacity:.085}.ele .e2{fill-opacity:.095}.ele .e3{fill-opacity:.10}.ele .e4{fill-opacity:.11}.ele .e5{fill-opacity:.12}.ele .e6{fill-opacity:.13}
+.elel path{fill:none;stroke:var(--contour);stroke-width:.5;stroke-opacity:.35}
+.ct circle{fill:var(--muted);stroke:var(--bg);stroke-width:1}
+.ct text{font-size:12.5px;fill:var(--muted)}
+.ct .cap{fill:var(--ink)}
+.ct text.cap{font-weight:600;font-size:13.5px;fill:var(--ink)}
+.selc{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
+.cnm{font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.05em;fill:var(--ink)}
+.cnm.o{font-size:12.5px;font-weight:600;fill:var(--muted)}
+.mcard{position:absolute;left:max(10px,4vw);bottom:12px;z-index:3;width:min(390px,calc(100% - 20px));max-height:calc(100% - 76px);overflow:auto;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:15px;line-height:1.45}
+.mcard[hidden]{display:none}
+.mcard h3{margin:0 34px 4px 0}
+.mcard .x{position:absolute;top:6px;right:6px;min-width:40px;min-height:40px;padding:0;font-size:22px;line-height:1}
+.mcard ul{margin:2px 0 8px;padding-left:1.05em}
+.mcard li{margin-bottom:2px}
+.mcard p{margin:0 0 8px}
+.mcard .lbl{font:600 14px "Barlow Condensed",sans-serif;color:var(--muted);margin:6px 0 0}
+.mcard .pt{border-top:1px solid var(--rule);padding-top:8px;margin:8px 0 0;font-size:14px}
+.mcard a{color:var(--fr);font-weight:600}
+.t-fr{color:var(--fr);border-color:var(--fr)}
+.alt+.alt{border-top:1px solid var(--rule)}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px;align-items:start}
+.uc{background:var(--bg);border:1px solid var(--rule);padding:14px 16px;scroll-margin-top:70px}
+.uc[hidden]{display:none}
+.uc header{display:flex;gap:8px 12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.uc h3{margin:0;font-size:23px}
+.uc .sub{font-size:14px;color:var(--muted);margin:2px 0 8px}
+.uc p{font-size:15.5px;margin-bottom:8px}
+.uc .mxn{border-left:3px solid var(--fr);padding-left:10px}
+.uc details{border-top:1px solid var(--rule);padding:6px 0}
+.uc summary{cursor:pointer;font:600 16px "Barlow Condensed",sans-serif;padding:4px 0;min-height:32px}
+.uc summary b{color:var(--muted);font-weight:500;margin-left:4px}
+.uc ul{margin:4px 0 4px;padding-left:1.05em;font-size:15px}
+.uc li{margin-bottom:4px}
+.uc ul.kv{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+.uc ul.kv li{display:flex;flex-wrap:wrap;gap:0 6px;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.uc ul.kv b{font:700 17px "Barlow Condensed",sans-serif}
+.uc ul.kv .k{color:var(--muted);font-size:14px}
+.uc .go{margin-top:8px}
+.ramp{display:inline-flex;vertical-align:middle;border:1px solid var(--rule)}
+.ramp i{display:block;width:16px;height:12px;background:var(--contour)}
+.rampl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);max-width:180px}
+@media(max-width:600px){.mcard{left:8px;right:8px;width:auto;bottom:8px;max-height:60%}.uc ul.kv{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -232,7 +278,7 @@ table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
   <div>
    <h1>Nueces–Gila Harekâtı</h1>
    <p class="intent">Simülasyon tarihi 5 Aralık 2042. ABD; İngiltere, Almanya, Fransa, İtalya ve İran'ı saldırmazlık paktlarıyla savaşın dışına çekti. Ayrıca 150 F-35, 500 Abrams, yaklaşık 500 Apache ve 15 destroyer üretimine başladı. Bu yüzden zaman bizim aleyhimize. Plan, yeni ABD üretimi sahaya inmeden ilk 96 saatte 1848–1854 öncesi Meksika toprağının savunulabilir parçasını, Nueces ve Gila nehirlerine kadar almayı, orada tutunmayı ve G+21'de pazarlık masasına oturmayı hedefliyor.</p>
-   <p class="small muted">Koalisyon: El-Mustafa İttifakı (Meksika, Pakistan, Afganistan) ve Brezilya hariç 18 ülkelik Latin Amerika Savunma ve Lojistik İşbirliği Anlaşması. Dayanak: kriz grubundaki 363 direktif ve Meksika grubundaki 45 belge.</p>
+   <p class="small muted">Koalisyon: El-Mustafa İttifakı (Meksika, Pakistan, Afganistan) ve Brezilya hariç 18 ülkelik Latin Amerika Savunma ve Lojistik İşbirliği Anlaşması. Dayanak: kriz grubundaki 405 direktif ve Meksika grubundaki 45 belge. Son güncelleme 27 Kasım, 01.00.</p>
   </div>
   <div class="figs">
    <div class="f"><b>96 saat</b><span>Nueces–Gila hattına varış süresi</span></div>
@@ -244,7 +290,7 @@ table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
 </header>
 
 <nav class="scroll" aria-label="Bölümler">
- <a href="#harita">Harita</a><a href="#yarin">Yarın</a><a href="#durum">Durum</a><a href="#envanter">Envanter</a><a href="#koridorlar">Koridorlar</a><a href="#icra">İcra</a><a href="#kuvvet">Kuvvetler</a><a href="#deniz">Deniz ve hava</a><a href="#savunma">Savunma</a><a href="#riskler">Riskler</a><a href="#direktifler">Direktifler</a><a href="#kaynak">Kaynak</a>
+ <a href="#harita">Harita</a><a href="#yarin">Yarın</a><a href="#durum">Durum</a><a href="#ulkeler">Ülkeler</a><a href="#envanter">Envanter</a><a href="#koridorlar">Koridorlar</a><a href="#icra">İcra</a><a href="#kuvvet">Kuvvetler</a><a href="#deniz">Deniz ve hava</a><a href="#savunma">Savunma</a><a href="#riskler">Riskler</a><a href="#direktifler">Direktifler</a><a href="#kaynak">Kaynak</a>
 </nav>
 
 <section id="harita" class="band" style="padding-bottom:16px">
@@ -252,10 +298,10 @@ table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
   <h2>Harekât alanı: Fort Bliss ile Fort Hood'un arasından geçiyoruz</h2>
   <div class="ctl">
    <div class="grp" id="views"><span>Görünüm</span>
-    <button data-v="usa" aria-pressed="false">Tüm ABD</button><button data-v="all" aria-pressed="true">Tüm cephe</button><button data-v="west" aria-pressed="false">Batı</button><button data-v="center" aria-pressed="false">Orta</button><button data-v="east" aria-pressed="false">Doğu (ana taarruz)</button>
+    <button data-v="world" aria-pressed="false">Dünya</button><button data-v="latam" aria-pressed="false">Latin Amerika</button><button data-v="emea" aria-pressed="false">Avrupa ve Orta Doğu</button><button data-v="asia" aria-pressed="false">Asya</button><button data-v="usa" aria-pressed="false">Tüm ABD</button><button data-v="all" aria-pressed="true">Tüm cephe</button><button data-v="west" aria-pressed="false">Batı</button><button data-v="center" aria-pressed="false">Orta</button><button data-v="east" aria-pressed="false">Doğu (ana taarruz)</button>
    </div>
    <div class="grp" id="layers"><span>Katmanlar</span>
-    <button data-l="ter" aria-pressed="true">Arazi</button><button data-l="riv" aria-pressed="true">Nehirler</button><button data-l="rd" aria-pressed="true">Yollar</button><button data-l="us" aria-pressed="true">ABD</button><button data-l="ax" aria-pressed="true">Taarruz</button><button data-l="pl" aria-pressed="true">Faz hatları</button><button data-l="an" aria-pressed="true">Çizimler</button>
+    <button data-l="ele" aria-pressed="true">Yükselti</button><button data-l="ct" aria-pressed="true">Şehirler</button><button data-l="ter" aria-pressed="true">Arazi</button><button data-l="riv" aria-pressed="true">Nehirler</button><button data-l="rd" aria-pressed="true">Yollar</button><button data-l="us" aria-pressed="true">ABD</button><button data-l="ax" aria-pressed="true">Taarruz</button><button data-l="pl" aria-pressed="true">Faz hatları</button><button data-l="an" aria-pressed="true">Çizimler</button>
    </div>
   </div>
   <div class="ctl" id="drawbar">
@@ -274,7 +320,7 @@ table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
   <div id="impP" class="imp" hidden><label for="impT" class="small">Arkadaşının kopyaladığı çizim metnini buraya yapıştır:</label><textarea id="impT" rows="3"></textarea><div class="grp"><button id="impGo">Çizimleri ekle</button><span id="impMsg" class="small muted" aria-live="polite"></span></div></div>
  </div>
 </section>
-<div class="fig theater" id="mTheater" aria-label="ABD-Meksika sınır bölgesi harekât haritası; üzerine çizim yapılabilir"><svg></svg><div class="zbtn"><button id="zin" aria-label="Yakınlaştır">+</button><button id="zout" aria-label="Uzaklaştır">−</button><button id="zreset">Sıfırla</button></div><input id="tinput" class="tin" type="text" maxlength="80" placeholder="Yaz, Enter" hidden></div>
+<div class="fig theater" id="mTheater" aria-label="ABD-Meksika sınır bölgesi harekât haritası; üzerine çizim yapılabilir"><svg></svg><div class="zbtn"><button id="zin" aria-label="Yakınlaştır">+</button><button id="zout" aria-label="Uzaklaştır">−</button><button id="zreset">Sıfırla</button></div><div id="cardT" class="mcard" hidden aria-live="polite"></div><input id="tinput" class="tin" type="text" maxlength="80" placeholder="Yaz, Enter" hidden></div>
 <section class="band" style="padding-top:8px">
  <div class="wrap legend">
   <div>
@@ -286,6 +332,7 @@ table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
     <li><span><b>COYOTE</b> San Luis Río Colorado'dan Yuma ve Colorado köprülerine (H4).</span></li>
     <li><span><b>PUMA</b> baskın: Ojinaga, Presidio, Marfa üzerinden Van Horn'da I-10 ve demiryolunu keser (H5).</span></li>
     <li><span><b>ESPEJO</b> Tijuana'da aldatma; El Paso'da tespit. İkisi de ABD'nin en güçlü birliklerini yerinde tutar.</span></li>
+    <li><span><b>Dünya, Latin Amerika, Avrupa ve Orta Doğu, Asya</b> görünümleri: ülkeler simülasyondaki taraflarına göre renkli (Durum bölümündeki renkler). Gezin modunda bir ülkeye dokununca o ülkenin onaylı gücü, yükseltmeleri ve dokunduğun noktanın yükseltisi açılır.</span></li>
     <li><span><b>Tüm ABD</b> görünümü: büyük ABD üsleri, ana otoyollar ve sınıra beklenen takviye yolları (kırmızı kesikli). Kanada simülasyonda 51. eyalet olduğu için ABD renginde.</span></li>
    </ul>
   </div>
@@ -303,6 +350,9 @@ table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
   <div>
    <h3>Arazi</h3>
    <ul>
+    <li><span style="flex:1"><span class="ramp" aria-hidden="true"><i style="opacity:.10"></i><i style="opacity:.19"></i><i style="opacity:.28"></i><i style="opacity:.36"></i><i style="opacity:.44"></i><i style="opacity:.51"></i><i style="opacity:.58"></i></span> Yükselti basamakları, deniz seviyesinden
+     <span class="rampl"><span>200</span><span>500</span><span>1000</span><span>2000</span><span>4500 m</span></span>
+     <span class="small muted">Gerçek sayısal yükselti modeli (AWS Terrain Tiles). Harekât bölgesinde yaklaşık 2,5 km, dünyada 20 km çözünürlük.</span></span></li>
     <li><svg width="36" height="16"><rect width="36" height="16" fill="url(#pM)"/></svg>Dağ ve kanyon: mekanize geçiş yok</li>
     <li><svg width="36" height="16"><rect width="36" height="16" fill="url(#pD)"/></svg>Çöl: hızlı ama açık, su ikmali ağır</li>
     <li><svg width="36" height="16"><rect width="36" height="16" fill="url(#pP)"/></svg>Plato: yüksek, kayalıkla biten</li>
@@ -359,7 +409,7 @@ table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
    <div>
     <h3>Taraflar</h3>
     <ul class="blocs">
-     <li><i style="background:var(--frs)"></i><span><b>Koalisyon çekirdeği:</b> Meksika, Pakistan, Afganistan. El-Mustafa İttifakı karşılıklı savunma öngörüyor; Pakistan ve Afganistan, Meksika'nın limanlarını, yollarını ve sınır hattını kullanabilir. <span class="ref">n317</span></span></li>
+     <li><i style="background:var(--frs)"></i><span><b>Koalisyon çekirdeği:</b> Meksika, Pakistan, Afganistan. El-Mustafa İttifakı karşılıklı savunma öngörüyor; Pakistan ve Afganistan, Meksika'nın limanlarını, yollarını ve sınır hattını kullanabilir. İkisi ayrıca Suudi Arabistan ve Mısır ile ortak savunma paktında. <span class="ref">n317, n358</span></span></li>
      <li><i style="background:var(--frt)"></i><span><b>Latin Amerika anlaşması:</b> Brezilya hariç 18 ülke; karşılıklı savunma ile liman ve demiryolu erişimi. Bu ülkeler oyunda temsil edilmiyor, katkılarını kriz kurulu belirler. Kolombiya ayrıca Muz Kalkanı ve Birleşmemiş Milletler Cemiyeti'nde. <span class="ref">mx47, n207, n258</span></span></li>
      <li><i style="background:var(--net)"></i><span><b>Çift taraflı:</b> Brezilya, Meksika ve Kolombiya ile iki savunma anlaşması imzaladı. Aynı zamanda Çin ile saldırmazlık paktı var ve Venezuela'yı yönetiyor. Ekip ABD ile anlaşma imzaladığını duymuş. Güvenmeyin. <span class="ref">n90, n349</span></span></li>
      <li><i style="background:var(--hot);border-color:var(--ho)"></i><span><b>ABD:</b> Kanada artık 51. eyalet. Meksika, Kolombiya ve Brezilya'ya yardımı ve ticareti kesti. <span class="ref">n26, n220</span></span></li>
@@ -395,6 +445,25 @@ table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
   <p>Sonuç: savaşı kısa tutmak, ABD'nin dikkati Pasifik'teyken başlamak ve güney sınırındaki ağları kullanmak bu zaafların üçüne birden oynar.</p>
   
 <div class="note"><b>Neden tam işgal değil?</b> ABD'nin temel ordusu bilinmiyor ve üzerine 1.700 ağır sistemlik yeni sipariş geliyor. Meksika'nın hava savunması ve roketatarı yok. Avrupa'dan kimse bizim için savaşmayacak. Hedef sınırlı tutulursa büyük metropoller (Los Angeles, Phoenix, San Antonio, Houston) dışarıda kalır. Böylece kriz kurulunu da "aşırı yararlanma" reddine itmemiş oluruz.</div>
+ </div>
+</section>
+
+<section id="ulkeler" class="band alt">
+ <div class="wrap">
+  <h2>Ülkeler: kimde ne var, kim neyi yükseltti</h2>
+  <p id="uintro">Her kart kriz kurulunun onayladığı direktiflerden derlendi. Rakamlar yalnız direktiflerde geçtiği kadar; reddedilen ve revizeye dönen kâğıtlar ayrı listede. "Haritada göster" kartı harekât haritasında açar; haritada da bir ülkeye dokunarak aynı karta ulaşabilirsiniz.</p>
+  <div class="note" style="border-left-color:var(--fr);margin:0 0 14px"><b>Dün akşamdan bu yana</b>
+   <ul class="facts" style="margin-top:6px">
+    <li><b>Hindistan</b> 400 savaş uçağı ve 85 saldırı uçağını kuzey, doğu, güney ve batıda devriyeye çıkardı; menzile giren her yabancı hava unsurunu vurma emri var. Pakistan'ın ana gövdesi doğuda kalmalı. <span class="ref">n414</span></li>
+    <li><b>Pakistan</b> Japonya'ya 10 savaş uçağı, 5 saldırı helikopteri, 4 devriye gemisi ve 20.000 teknik personel veriyor; Karaçi'de ortak çip tesisi kuruluyor. <span class="ref">n410</span></li>
+    <li><b>Pakistan, Afganistan, Suudi Arabistan, Mısır</b> ortak savunma paktı kurdu: birine saldırı hepsine saldırı sayılıyor. <span class="ref">n358</span></li>
+    <li><b>Brezilya</b> Japonya'ya 20.000 ton uranyum karşılığında 5 denizaltı, 5 destroyer, 100 tank ve 2.000 zırhlı araç alıyor. Kolombiya'nın doğusundaki tehdit büyüyor. <span class="ref">n310</span></li>
+    <li><b>Rusya</b> iç karışıklıkta: FSB ayrılıkçı liderleri arıyor, polis Moskova'da toplandı, silah bırakma bildirileri dağıtılıyor. <span class="ref">n412</span></li>
+    <li><b>Reddedilenler:</b> İspanya'nın Fas'a saldırısı (n413), İngiltere'nin Almanya'dan 2 uçak gemisi alımı (n411).</li>
+   </ul></div>
+  <p class="small muted">Savaş günü öncesi puan sıralamasında ilk beş (26 Kasım 22.35 duyurusu, sırasız): Suudi Arabistan, Almanya, Kolombiya, İran, Türkiye.</p>
+  <div class="ctl" id="ufilt"><div class="grp"><span>Göster</span><button data-f="all" aria-pressed="true">Tümü</button><button data-f="dost" aria-pressed="false">Dost</button><button data-f="çift" aria-pressed="false">Çift taraflı</button><button data-f="düşman" aria-pressed="false">Düşman</button><button data-f="nötr" aria-pressed="false">Nötr</button></div></div>
+  <div id="ugrid" class="ugrid"><p class="muted">Ülke verisi yüklenemedi. Sayfayı yenileyin.</p></div>
  </div>
 </section>
 
@@ -574,7 +643,7 @@ table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
     <tr><td><b>Baja</b></td><td>I MEF'in yarımadayı kesmesi</td><td><span class="tag t-m">Orta</span></td><td>Kabul et; Tijuana ve Ensenada'da kent savunması</td><td>2. Ordu</td></tr>
     <tr><td><b>Kolombiya doğu</b></td><td>Brezilya'nın Venezuela üzerinden Cúcuta ve Arauca'ya</td><td><span class="tag t-m">Orta</span></td><td>Doğu Kordillerası hattı; Brezilya'dan yazılı teyit</td><td>Kolombiya</td></tr>
     <tr><td><b>Güney Koni</b></td><td>Brezilya'nın Uruguay ve Corrientes'e</td><td><span class="tag t-l">Düşük</span></td><td>Río Negro ve Uruguay Nehri hatları</td><td>Anlaşma ülkeleri</td></tr>
-    <tr><td><b>Pakistan</b></td><td>Hindistan'ın fırsatçı saldırısı</td><td><span class="tag t-m">Orta</span></td><td>Kara gövdesi doğuda sabit; Meksika'ya yalnız seçilmiş birlikler</td><td>Pakistan</td></tr>
+    <tr><td><b>Pakistan</b></td><td>Hindistan'ın fırsatçı saldırısı. Hindistan 400 savaş uçağı ve 85 saldırı uçağını devriyeye çıkardı, menzile gireni vurma emri verdi (n414)</td><td><span class="tag t-m">Orta</span></td><td>Kara gövdesi doğuda sabit; Meksika'ya yalnız seçilmiş birlikler</td><td>Pakistan</td></tr>
     <tr><td><b>İstihbarat</b></td><td>Türk üsleri (Kabil, Cartagena) üzerinden sızıntı</td><td><span class="tag t-m">Orta</span></td><td>Harekât ayrıntısı yalnız imzalı kâğıtta; müttefiklere geç bildir</td><td>Herkes</td></tr>
     <tr><td><b>Afganistan</b></td><td>İç güvenlik; Libya'daki işçi krizi gibi yan olaylar</td><td><span class="tag t-l">Düşük</span></td><td>Durand hattında sükûnet</td><td>Afganistan</td></tr>
    </tbody>
@@ -621,7 +690,7 @@ table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
 <section id="direktifler" class="band">
  <div class="wrap">
   <h2>Direktif notları: dört zorunlu başlık, üç imza, kendi el yazınız</h2>
-  <p>Kriz grubunda 409 karar var: 292 onay, 58 ret, 37 revize. Ret gerekçelerinin başında detay eksikliği, eksik imza, bütçe belirsizliği ve aşırı yararlanma geliyor. Simülasyon yönergesinin 28. ve 29. maddeleri de şekli kesinleştiriyor:</p>
+  <p>Kriz grubunda 414 karar var: 295 onay, 60 ret, 37 revize. Ret gerekçelerinin başında detay eksikliği, eksik imza, bütçe belirsizliği ve aşırı yararlanma geliyor. Simülasyon yönergesinin 28. ve 29. maddeleri de şekli kesinleştiriyor:</p>
   <ul class="rules">
    <li><b>Dört başlık zorunlu</b>Yer, dayanılan imkânlar, sonuç ve hedeflenen amaç (Madde 29). Hedeflenen amaç salonda ilan edilmez, kriz ekibi gizli tutar.</li>
    <li><b>Üç imza zorunlu</b>Devlet başkanı, yazıldığı komisyonun kriz divanı ve oturum başkanı (Madde 28). Biri eksikse kesin ret. Anlaşmalarda karşı ülkenin başkanı da imzalar.</li>
@@ -715,10 +784,10 @@ table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
 
 <section id="kaynak" class="band">
  <div class="wrap">
-  <h2>Kaynak: kriz grubundaki 363 direktif ve Meksika grubundaki 45 belge</h2>
+  <h2>Kaynak: kriz grubundaki 405 direktif ve Meksika grubundaki 45 belge</h2>
   <div class="cols">
    <div>
-    <p>KRİZ BİLDİRİ GRUBU'ndaki 409 direktif fotoğrafının 363'ü okundu. Kalan 46'sı WhatsApp'tan indirilemedi; bunlardan 27'sinin kararı "Onay". Sayfadaki "n" numaraları bu fotoğrafların gruptaki sırası. Meksika grubundaki 90 görselde 45 farklı belge var; "mx" numaraları onlara ait. Ekibin yazışması, Meksika strateji raporu, 232 sayfalık simülasyon rehberi (ABD bölümü) ve 7 sayfalık yönerge ayrıca tarandı. Son saatler diplomasi grubundaki 26 Kasım 20.28 duyurusundan.</p>
+    <p>KRİZ BİLDİRİ GRUBU'ndaki 414 direktif fotoğrafının 405'i okundu. 27 Kasım gecesi önceden inmeyen 37 fotoğraf ve 26 Kasım akşamı gelen son 5 karar (n410–n414) eklendi. Kalan 9'u hâlâ indirilemedi; bunlardan 4'ünün kararı "Onay". Sayfadaki "n" numaraları bu fotoğrafların gruptaki sırası. Meksika grubundaki 90 görselde 45 farklı belge var; "mx" numaraları onlara ait. Ekibin yazışması, Meksika strateji raporu, 232 sayfalık simülasyon rehberi (ABD bölümü) ve 7 sayfalık yönerge ayrıca tarandı. Son saatler diplomasi grubundaki 26 Kasım 20.28 duyurusundan.</p>
     <p>El yazısıyla net okunmayan rakamlar soru işaretiyle bırakıldı: SİHA sayısı 100 ya da 200 okunabiliyor, KC-390 sayısı 10 ya da 12, sözleşmeli er ödeneği 400 milyon $. ABD'nin temel envanteri kriz grubunda paylaşılmamış.</p>
    </div>
    <div>
@@ -736,7 +805,7 @@ table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
 
 <footer class="band" style="padding-top:0">
  <div class="wrap">
-  <p>Kırıkkale Üniversitesi Diplomasi Simülasyonu için hazırlanmış oyun belgesidir. Coğrafya gerçek; kuvvetler ve ittifaklar simülasyon kayıtlarından. Haritalardaki arazi bölgeleri şematik. Plan, sivillerin korunduğu ve savaş hukukuna uyan kuvvet kullanma kurallarını varsayar.</p>
+  <p>Kırıkkale Üniversitesi Diplomasi Simülasyonu için hazırlanmış oyun belgesidir. Coğrafya gerçek; kuvvetler ve ittifaklar simülasyon kayıtlarından. Haritalardaki arazi bölgeleri şematik; yükselti katmanı gerçek sayısal yükselti modelinden (AWS Terrain Tiles), şehir ve ülke adları Natural Earth'ten. Plan, sivillerin korunduğu ve savaş hukukuna uyan kuvvet kullanma kurallarını varsayar.</p>
  </div>
 </footer>
 
@@ -744,6 +813,9 @@ table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
 <script src="assets/topojson.min.js"></script>
 <script src="assets/world.js"></script>
 <script src="assets/usa.js"></script>
+<script src="assets/relief.js"></script>
+<script src="assets/cities.js"></script>
+<script src="assets/ulkeler.js"></script>
 <script>
 {
 const W0=window.__W,U0=window.__U;
@@ -763,13 +835,73 @@ const LAT=S('GTM HND SLV NIC CRI PAN CUB DOM HTI COL ECU PER BOL CHL ARG URY PRY
 const DUAL=S('BRA VEN');
 const USB=S('USA CAN PRI');
 const NAG=S('GBR DEU FRA ITA IRN');
-const SIM=S('ESP PRT FIN GRC TUR RUS CHN JPN KOR PRK IND SAU EGY LBY SYR');
+const SIM=S('ESP PRT FIN GRC TUR RUS CHN JPN KOR PRK IND SAU EGY LBY SYR TZA');
 const kcls=f=>CORE.has(f.id)?'k-co':LAT.has(f.id)?'k-co2':DUAL.has(f.id)?'k-ne':USB.has(f.id)?'k-us':NAG.has(f.id)?'k-nag':SIM.has(f.id)?'k-sim':'k-ot';
 const R=v=>Math.round(v*10)/10;
 
 function poly(ring){const f={type:'Polygon',coordinates:[ring.concat([ring[0]])]};if(d3.geoArea(f)>2*Math.PI)f.coordinates[0].reverse();return f;}
 const LS=c=>({type:'LineString',coordinates:c});
 function box(a,b,c,d){return{type:'MultiPoint',coordinates:[[a,b],[c,b],[a,d],[c,d],[(a+c)/2,b],[(a+c)/2,d]]};}
+
+/* ---------- yükselti, şehirler, ülke verisi ---------- */
+const escH=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D0=(window.__D&&typeof window.__D==='object')?window.__D:{};
+const N0=(window.__N&&typeof window.__N==='object')?window.__N:{};
+const CITY=Array.isArray(window.__C)?window.__C:[];
+const FBY={};for(const f of world)FBY[f.id]=f;
+const cname=id=>(D0[id]&&D0[id].ad)||N0[id]||(FBY[id]&&FBY[id].properties&&FBY[id].properties.name)||id;
+let ELE=null;
+try{
+ const E0=window.__E;
+ if(ok&&E0&&E0.g&&E0.d){
+  const dec=ds=>ds.p.map(polys=>({type:'MultiPolygon',coordinates:polys.map(rings=>rings.map(a=>{const r=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];const lo=ds.lon0+x*ds.res,la=ds.lat1-y*ds.res;if(r.length){const [a0,b0]=r[r.length-1],n=Math.ceil(Math.max(Math.abs(lo-a0),Math.abs(la-b0))/.5);for(let k=1;k<n;k++)r.push([a0+(lo-a0)*k/n,b0+(la-b0)*k/n]);}r.push([lo,la]);}return r;}))}));
+  ELE={t:E0.t,g:dec(E0.g),d:dec(E0.d),box:E0.d.box};
+ }
+}catch(e){ELE=null;}
+function boxRing(b){const [x0,y1,x1,y0]=b,r=[];for(let x=x0;x<x1;x+=.5)r.push([x,y0]);for(let y=y0;y<y1;y+=.5)r.push([x1,y]);for(let x=x1;x>x0;x-=.5)r.push([x,y1]);for(let y=y1;y>y0;y-=.5)r.push([x0,y]);return r;}
+function eleSVG(path,W,H,id){
+ if(!ELE)return '';
+ const bd=path(poly(boxRing(ELE.box)))||'';
+ const band=arr=>arr.map((g,i)=>{const d=path(g);return d?`<path class="e${i}" d="${d}"/>`:'';}).join('');
+ return `<clipPath id="${id}"><path clip-rule="evenodd" d="M-9,-9H${W+9}V${H+9}H-9Z${bd}"/></clipPath><g class="ele" clip-path="url(#${id})">${band(ELE.g)}</g><g class="ele">${band(ELE.d)}</g>`;
+}
+function eleAt(pt){
+ if(!ELE)return null;
+ const b=ELE.box,arr=(pt[0]>=b[0]&&pt[0]<=b[2]&&pt[1]<=b[1]&&pt[1]>=b[3])?ELE.d:ELE.g;
+ for(let i=arr.length-1;i>=0;i--)if(d3.geoContains(arr[i],pt))return i;
+ return -1;
+}
+const nf=n=>Number(n).toLocaleString('tr-TR');
+const eleTxt=i=>{const t=ELE.t;return i<0?`${nf(t[0])} m altı`:i>=t.length-1?`${nf(t[i])} m üstü`:`${nf(t[i])}–${nf(t[i+1])} m`;};
+/* her ülkenin etiket noktası: en büyük parçasının merkezi */
+const LP={};
+for(const f of world){const g=f.geometry;if(!g)continue;const ps=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];let best=null,ba=-1;for(const c of ps){const p={type:'Polygon',coordinates:c};const a=d3.geoArea(p);if(a<2*Math.PI&&a>ba){ba=a;best=p;}}if(best)LP[f.id]=[d3.geoCentroid(best),ba];}
+for(const [id,c] of [['USA',[-99,39.2]],['CAN',[-101,58]],['RUS',[94,62]],['CHN',[103,33.5]],['IND',[78.5,22]],['BRA',[-52,-10]],['NOR',[9,61.5]],['CHL',[-70.8,-30]],['VNM',[106,15.5]]])if(LP[id])LP[id][0]=c;
+const OFF={e:[7,4.5,0,'start'],w:[-7,4.5,1,'end'],n:[0,-8,.5,'middle'],s:[0,16,.5,'middle'],c:[0,4.5,.5,'middle']};
+function tbox(p,t,dir,fs,ls){fs=fs||13.5;const o=OFF[dir||'e'],w=t.length*fs*(ls||.5)+4,x=p[0]+o[0]-w*o[2],y=p[1]+o[1];return [x-1,y-fs*.8,x+w+1,y+fs*.28];}
+const hit=(occ,b)=>{for(const q of occ)if(b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1])return true;return false;};
+function cityLayer(P,kpd,W,H,occ,near,bias){
+ if(!CITY.length)return '';
+ const lim=(Math.log2(kpd*360/256)+bias)*10;let s='';
+ for(const c of CITY){
+  if(c[3]>lim)break;
+  const p=P([c[1],c[2]]);if(!p||p[0]<6||p[1]<12||p[0]>W-6||p[1]>H-6)continue;
+  if(near&&near.some(q=>Math.abs(q[0]-p[0])<14&&Math.abs(q[1]-p[1])<14))continue;
+  const cap=c[4]===1,fs=cap?13.5:12.5,db=[p[0]-3.5,p[1]-3.5,p[0]+3.5,p[1]+3.5];
+  if(hit(occ,db))continue;
+  let pl=null;
+  for(const d of ['e','w','n','s']){const b=tbox(p,c[0],d,fs);if(b[0]<2||b[2]>W-2||b[1]<2||b[3]>H-2)continue;if(!hit(occ,b)){pl=[d,b];break;}}
+  if(!pl)continue;
+  occ.push(db,pl[1]);const o=OFF[pl[0]];
+  s+=cap?`<rect class="cap" x="${R(p[0]-3.2)}" y="${R(p[1]-3.2)}" width="6.4" height="6.4"/>`:`<circle cx="${R(p[0])}" cy="${R(p[1])}" r="2.5"/>`;
+  s+=`<text x="${R(p[0]+o[0])}" y="${R(p[1]+o[1])}" text-anchor="${o[3]}"${cap?' class="cap"':''}>${escH(c[0])}</text>`;
+ }
+ return `<g class="ct">${s}</g>`;
+}
+function nearestCity(pt){let best=null,bd=1e9;for(const c of CITY){const d=d3.geoDistance(pt,[c[1],c[2]]);if(d<bd){bd=d;best=c;}}return best?[best[0],Math.round(bd*6371)]:null;}
+const capOf=id=>{for(const c of CITY)if(c[5]===id&&c[4]===1)return c[0];return '';};
+let selISO=null;
+const selSVG=path=>{if(!selISO||!FBY[selISO])return '';const d=path(FBY[selISO]);return d?`<path class="selc" d="${d}"/>`:'';};
 function resample(p,step){const out=[];let carry=0;for(let i=1;i<p.length;i++){const [x0,y0]=p[i-1],[x1,y1]=p[i];const L=Math.hypot(x1-x0,y1-y0);if(!L)continue;const ux=(x1-x0)/L,uy=(y1-y0)/L;let t=carry;while(t<L){out.push([x0+ux*t,y0+uy*t,ux,uy]);t+=step;}carry=t-L;}return out;}
 
 function mk(P){
@@ -883,8 +1015,27 @@ const PL_N=[[-101.0,29.48],[-100.5,29.85]].concat(NUECES);
 const PL_G=[[-106.6,32.37],[-108.2,32.37]].concat(GILA);
 const BAL=[[-100.9,29.35],[-99.8,29.3],[-98.9,29.5],[-98.4,29.65],[-97.95,30.15],[-97.7,30.5],[-97.35,31.1],[-97.1,31.6]];
 const INS=[[-100.95,29.25],[-99.6,29.1],[-98.6,28.75],[-97.55,28.2],[-97.25,26.05],[-98.3,26.15],[-99.2,26.65],[-100.1,27.9],[-100.6,28.7]];
-const VIEWS={usa:[-127,51.5,-66,23.5],all:[-119.3,35.3,-94.6,24.9],west:[-117.6,34.0,-108.2,30.3],center:[-107.6,32.3,-101.9,28.7],east:[-101.7,31.6,-96.3,25.5]};
+const VIEWS={world:[-180,85,180,-60],latam:[-118,33,-33,-56],emea:[-12,70,66,-8],asia:[58,52,148,2],usa:[-127,51.5,-66,23.5],all:[-119.3,35.3,-94.6,24.9],west:[-117.6,34.0,-108.2,30.3],center:[-107.6,32.3,-101.9,28.7],east:[-101.7,31.6,-96.3,25.5]};
 let view=window.innerWidth<600?'east':'all';
+const GLOBAL=new Set(['world','latam','emea','asia']);
+const VP={world:()=>d3.geoNaturalEarth1().rotate([-10,0]),latam:()=>d3.geoAzimuthalEqualArea().rotate([76,10]),emea:()=>d3.geoConicConformal().parallels([30,55]).rotate([-27,0]),asia:()=>d3.geoConicConformal().parallels([15,40]).rotate([-103,0])};
+function globalLayers({P,path,W,H,kpd,lvl,h}){
+ const occ=[];let lab='';
+ const order=world.filter(f=>LP[f.id]).sort((a,b)=>((D0[b.id]?1:0)-(D0[a.id]?1:0))||(LP[b.id][1]-LP[a.id][1]));
+ const k2=(kpd*57.2958)**2;
+ for(const f of order){
+  const sim=!!D0[f.id],pa=LP[f.id][1]*k2;
+  if(!sim&&pa<14000)continue;
+  if(sim&&pa<120)continue;
+  const p=P(LP[f.id][0]);if(!p||p[0]<0||p[0]>W||p[1]<0||p[1]>H)continue;
+  const nm=(f.id==='CAN'?'ESKİ KANADA':cname(f.id)).toLocaleUpperCase('tr');
+  const fs=sim?14:12.5,b=tbox(p,nm,'c',fs,.56);
+  if(hit(occ,b))continue;occ.push(b);
+  lab+=`<text x="${R(p[0])}" y="${R(p[1]+4.5)}" text-anchor="middle" class="cnm${sim?'':' o'}">${escH(nm)}</text>`;
+ }
+ const ct=cityLayer(P,kpd,W,H,occ,null,.9);
+ return `<g class="L-ele">${eleSVG(path,W,H,'eleT')}</g>${selSVG(path)}<g class="L-ct">${ct}</g>${lab}`;
+}
 
 /* ---------- Tüm ABD görünümü ---------- */
 const US_CITIES=[
@@ -925,7 +1076,7 @@ function usaLayers(P,path,lvl,h){
  return {rd,us,cit};
 }
 
-function theaterLayers({P,path,lvl,h}){
+function theaterLayers({P,path,W,H,kpd,lvl,h}){
  const sh=p=>p<=lvl,U=view==='usa';
  let ter='',riv='',rd='',pl='',us='',ax='',top='';
  for(const [t,name,ring,lp,pr] of ZONES){const g=poly(ring);const d=path(g);if(!d)continue;ter+=`<path class="zb" d="${d}"/><path class="z-${t}" d="${d}"/>`;if(!U&&name&&lp&&sh(pr))top+=h.T(lp,name,'c','tr');}
@@ -953,21 +1104,28 @@ function theaterLayers({P,path,lvl,h}){
  let cit='';if(!U)for(const [n,lo,la,d,p] of CITIES){if(!sh(p))continue;cit+=h.dot([lo,la],p===1?3.4:2.6)+h.T([lo,la],n,d,'lb');}
  if(view==='usa'){const u=usaLayers(P,path,lvl,h);rd+=u.rd;us+=u.us;cit=u.cit+cit;}
  else if(sh(1))cit+=h.T([-104.6,34.35],'ABD','c','cn')+h.T([-106.6,30.3],'MEKSİKA','c','cn');
- return `<g class="L-ter">${ter}</g><path class="bmx" d="${path(mxMesh)||''}"/><g class="L-riv">${riv}</g><g class="L-rd">${rd}</g><g class="L-pl">${pl}</g><g class="L-ter">${top}</g>${cit}<g class="L-us">${us}</g><g class="L-ax">${ax}</g>`;
+ const occ=[],near=[];
+ const regc=(lo,la,n,d)=>{const p=P([lo,la]);if(!p)return;near.push(p);occ.push([p[0]-4,p[1]-4,p[0]+4,p[1]+4],tbox(p,n,d,13.5));};
+ const regb=(lo,la,n,d)=>{const p=P([lo,la]);if(!p)return;occ.push([p[0]-8,p[1]-8,p[0]+8,p[1]+8]);if(n)occ.push(tbox(p,n,d,14));};
+ if(U){regc(-77.04,38.9,'Washington','w');for(const [t,c] of [['ABD',[-108.5,44.6]],['MEKSİKA',[-104,27.2]],['ESKİ KANADA (51. EYALET)',[-98,50.4]]]){const p=P(c);if(p)occ.push(tbox(p,t,'c',15,.6));}for(const [n,lo,la,d,p] of US_CITIES)if(p<=lvl)regc(lo,la,n,d);for(const [n,lo,la,d,p] of US_BASES)regb(lo,la,p<=lvl?(lvl>=1?n:n.split(' (')[0]):'',d);for(const [n,c,lp,d] of US_FLOWS)if(sh(1))regb(lp[0],lp[1],n,d);}
+ else{for(const [n,lo,la,d,p] of CITIES)if(sh(p))regc(lo,la,n,d);for(const [n,lo,la,d,p] of BASES)regb(lo,la,n&&sh(p)?n:'',d);for(const [n,c,w,dash,lp,d] of AXES)if(n&&lp&&sh(1))regb(lp[0],lp[1],n,d);for(const [c,e,n,d] of UNITS)regb(c[0],c[1],n,d);for(const [n,lo,la] of CORR)regb(lo,la,'','e');for(const [t,name,ring,lp,pr] of ZONES)if(name&&lp&&sh(pr))regb(lp[0],lp[1],name,'c');}
+ const nect=cityLayer(P,kpd,W,H,occ,near,U?.5:.1);
+ return `<g class="L-ele">${eleSVG(path,W,H,'eleT')}</g>${selSVG(path)}<g class="L-ter">${ter}</g><path class="bmx" d="${path(mxMesh)||''}"/><g class="L-riv">${riv}</g><g class="L-rd">${rd}</g><g class="L-pl">${pl}</g><g class="L-ter">${top}</g><g class="L-ct">${nect}</g>${cit}<g class="L-us">${us}</g><g class="L-ax">${ax}</g>`;
 }
 const elT=document.getElementById('mTheater');
 const svgT=elT.querySelector('svg');
 let zt=d3.zoomIdentity,renderedZ=d3.zoomIdentity,zTimer=0,projT=null;
 let tool='pan',color='fr',width=5,dashed=false;
 const drawT=makeMap(elT,{
- proj:()=>{const v=VIEWS[view];return d3.geoConicConformal().parallels(view==='usa'?[33,45]:[27,34]).rotate([-(v[0]+v[2])/2,0]);},
- fit:()=>{const v=VIEWS[view];return box(v[0],v[1],v[2],v[3]);},
- get center(){const v=VIEWS[view];return [(v[0]+v[2])/2,(v[1]+v[3])/2];},
- cls:f=>f.id==='MEX'?'k-co2':(f.id==='USA'||f.id==='CAN')?'k-us':'k-ot',
+ proj:()=>{if(VP[view])return VP[view]();const v=VIEWS[view];return d3.geoConicConformal().parallels(view==='usa'?[33,45]:[27,34]).rotate([-(v[0]+v[2])/2,0]);},
+ fit:()=>{if(view==='world')return {type:'Sphere'};const v=VIEWS[view];return box(v[0],v[1],v[2],v[3]);},
+ get sphere(){return view==='world';},
+ get center(){if(view==='world')return [10,20];const v=VIEWS[view];return [(v[0]+v[2])/2,(v[1]+v[3])/2];},
+ cls:f=>GLOBAL.has(view)?kcls(f):f.id==='MEX'?'k-co2':(f.id==='USA'||f.id==='CAN')?'k-us':'k-ot',
  zoom:()=>zt,
  wrap:s=>`<g id="tView">${s}<g id="tAnn"></g></g><g id="tTmp"></g>`,
  onDraw:p=>{projT=p;renderedZ=zt;renderAnn();},
- layers:theaterLayers
+ layers:a=>GLOBAL.has(view)?globalLayers(a):theaterLayers(a)
 });
 const zoomB=d3.zoom().scaleExtent([0.6,16])
  .filter(ev=>ev.type==='wheel'?(ev.ctrlKey||ev.metaKey):(tool==='pan'&&!ev.button))
@@ -977,7 +1135,8 @@ const resetZoom=()=>d3.select(svgT).call(zoomB.transform,d3.zoomIdentity);
 document.getElementById('zin').addEventListener('click',()=>d3.select(svgT).transition().duration(250).call(zoomB.scaleBy,1.6));
 document.getElementById('zout').addEventListener('click',()=>d3.select(svgT).transition().duration(250).call(zoomB.scaleBy,1/1.6));
 document.getElementById('zreset').addEventListener('click',resetZoom);
-for(const b of document.querySelectorAll('#views button')){b.setAttribute('aria-pressed',b.dataset.v===view);b.addEventListener('click',()=>{view=b.dataset.v;for(const o of document.querySelectorAll('#views button'))o.setAttribute('aria-pressed',o===b);resetZoom();drawT();});}
+function setView(v){view=v;for(const o of document.querySelectorAll('#views button'))o.setAttribute('aria-pressed',o.dataset.v===v);resetZoom();drawT();}
+for(const b of document.querySelectorAll('#views button')){b.setAttribute('aria-pressed',b.dataset.v===view);b.addEventListener('click',()=>setView(b.dataset.v));}
 for(const b of document.querySelectorAll('#layers button'))b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);elT.classList.toggle('off-'+b.dataset.l,!on);});
 
 /* ---------- çizim katmanı ---------- */
@@ -1084,7 +1243,7 @@ function closeText(keep){if(tin.hidden)return;const v=tin.value.trim();tin.hidde
 tin.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();closeText(true);}else if(e.key==='Escape'){closeText(false);}});
 tin.addEventListener('blur',()=>{if(Date.now()-tinOpened<250){setTimeout(()=>tin.focus(),0);return;}closeText(true);});
 const HINT={
- pan:'Gezin: sürükleyerek kaydır. Yakınlaştırmak için sağ üstteki + ve − düğmeleri, Ctrl + tekerlek, trackpad\'de ya da telefonda iki parmak.',
+ pan:'Gezin: sürükleyerek kaydır. Yakınlaştırmak için sağ üstteki + ve − düğmeleri, Ctrl + tekerlek, trackpad\'de ya da telefonda iki parmak. Bir ülkeye dokununca simülasyon kartı ve o noktanın yükseltisi açılır.',
  arrow:'Ok: basılı tutup çiz, bıraktığın yerde ok başı olur. Shift basılıyken düz çizer.',
  line:'Çizgi: basılı tutup çiz; savunma hattı, faz hattı, sınır için. Shift basılıyken düz çizer.',
  area:'Alan: basılı tutup bölgenin çevresini çiz; şekil kendiliğinden kapanır.',
@@ -1106,6 +1265,86 @@ expB.addEventListener('click',async()=>{const old='Çizimleri kopyala';try{await
 document.getElementById('impB').addEventListener('click',()=>{const pnl=document.getElementById('impP');pnl.hidden=!pnl.hidden;if(!pnl.hidden)document.getElementById('impT').focus();});
 document.getElementById('impGo').addEventListener('click',()=>{const ta=document.getElementById('impT'),msg=document.getElementById('impMsg');let list;try{list=clean(JSON.parse(ta.value));}catch(e){msg.textContent='Metin okunamadı. Kopyalanan çizim metnini olduğu gibi yapıştırın.';return;}if(!list.length){msg.textContent='Metinde çizim bulunamadı.';return;}commit(ann.concat(list));msg.textContent=list.length+' çizim eklendi.';ta.value='';});
 setTool('pan');
+
+/* ---------- ülke kartı (harita) ---------- */
+const MXL={dost:['Dost','t-fr'],'düşman':['Düşman','t-h'],'çift':['Çift taraflı','t-l'],'nötr':['Nötr','t-m']};
+const mxKey=v=>{v=String(v||'').toLocaleLowerCase('tr');return v.startsWith('dost')?'dost':v.startsWith('düş')?'düşman':v.startsWith('çift')?'çift':'nötr';};
+const L=a=>Array.isArray(a)?a:[];
+const refS=r=>r?` <span class="ref">${esc(r)}</span>`:'';
+const liN=it=>`<li>${esc(it.ne)}${refS(it.ref)}</li>`;
+const liK=it=>`<li><span class="k">${esc(it.k)}</span> <b>${esc(it.v)}</b>${refS(it.ref)}</li>`;
+function blocTxt(id){
+ if(D0[id])return '';
+ if(id==='CAN')return "Simülasyonda ABD'nin 51. eyaleti";
+ if(id==='VEN')return 'Brezilya yönetiminde (Kuzey Karayip Özel Bölgesi)';
+ if(id==='PRI')return 'ABD toprağı';
+ if(LAT.has(id))return "Latin Amerika Savunma ve Lojistik İşbirliği Anlaşması üyesi, Meksika'nın müttefiki; oyunda delegasyonu yok";
+ return 'Simülasyonda delegasyonu yok';
+}
+const fmtLL=p=>`${Math.abs(p[1]).toFixed(2)}° ${p[1]>=0?'K':'G'}, ${Math.abs(p[0]).toFixed(2)}° ${p[0]>=0?'D':'B'}`;
+const cardT=document.getElementById('cardT');
+function openCard(id,pt){
+ const c=D0[id];selISO=id;
+ const tg=c?MXL[mxKey(c.mx)]:null;
+ const cap=(c&&c.baskent)||capOf(id);
+ const sub=[c&&c.simAd,cap?'Başkent '+cap:'',blocTxt(id)].filter(Boolean).map(esc).join(' · ');
+ let s=`<button class="x" type="button" aria-label="Kartı kapat">×</button><h3>${esc(cname(id))}</h3>`;
+ s+=`<p class="small muted">${sub}${tg?` <span class="tag ${tg[1]}">${tg[0]}</span>`:''}</p>`;
+ if(c){
+  if(c.ozet)s+=`<p>${esc(c.ozet)}</p>`;
+  if(c.mxNot)s+=`<p><b>Meksika için:</b> ${esc(c.mxNot)}</p>`;
+  if(L(c.envanter).length)s+=`<p class="lbl">Envanter</p><ul>${L(c.envanter).slice(0,5).map(e=>`<li>${esc(e.k)}: <b>${esc(e.v)}</b>${refS(e.ref)}</li>`).join('')}</ul>`;
+  if(L(c.yukseltme).length)s+=`<p class="lbl">Yükseltmeler</p><ul>${L(c.yukseltme).slice(0,5).map(liN).join('')}</ul>`;
+  if(L(c.askeri).length)s+=`<p class="lbl">Askerî durum</p><ul>${L(c.askeri).slice(0,3).map(liN).join('')}</ul>`;
+  s+=`<p><a href="#u-${id}" data-uc="${id}">Tam kart: ittifaklar, verdikleri, reddedilenler</a></p>`;
+ }
+ if(pt){const e=eleAt(pt),nc=nearestCity(pt);s+=`<p class="pt"><b>Dokunulan nokta</b> ${fmtLL(pt)}${e===null?'':` · yükselti ${eleTxt(e)}`}${nc?` · en yakın kent ${esc(nc[0])} (${nf(nc[1])} km)`:''}</p>`;}
+ cardT.innerHTML=s;cardT.hidden=false;cardT.scrollTop=0;
+ drawT();
+}
+function closeCard(){if(cardT.hidden&&!selISO)return;cardT.hidden=true;selISO=null;drawT();}
+cardT.addEventListener('click',e=>{
+ if(e.target.closest('.x')){closeCard();return;}
+ const a=e.target.closest('[data-uc]');if(a){const u=document.getElementById('u-'+a.dataset.uc);if(u)for(const d of u.querySelectorAll('details'))d.open=true;}
+});
+svgT.addEventListener('click',e=>{
+ if(tool!=='pan'||!projT)return;
+ const g=geo(loc(e));if(!g){closeCard();return;}
+ const f=world.find(x=>d3.geoContains(x,g));
+ if(f)openCard(f.id,g);else closeCard();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cardT.hidden)closeCard();});
+function regionOf(id){
+ if(id==='MEX')return 'all';if(id==='USA'||id==='CAN')return 'usa';
+ const c=LP[id]?LP[id][0]:[0,0];
+ if(c[0]<-30)return 'latam';if(c[0]<60&&c[1]>-15)return 'emea';return c[0]<60?'world':'asia';
+}
+function showOnMap(id){
+ setView(regionOf(id));openCard(id,null);
+ document.getElementById('harita').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- ülke kartları bölümü ---------- */
+const ugrid=document.getElementById('ugrid');
+if(ugrid){
+ const RANK={dost:0,'çift':1,'düşman':2,'nötr':3};
+ const ids=Object.keys(D0).sort((a,b)=>(a==='MEX'?-1:b==='MEX'?1:0)||(RANK[mxKey(D0[a].mx)]-RANK[mxKey(D0[b].mx)])||cname(a).localeCompare(cname(b),'tr'));
+ const SEC=[['envanter','Envanter',1,liK],['yukseltme','Yükseltmeler',1,liN],['askeri','Askerî hareket ve durum',0,liN],['ittifak','İttifak ve anlaşmalar',0,liN],['verdi','Başkasına verdikleri',0,liN],['ekonomi','Ekonomi',0,liN],['ret','Reddedilenler',0,liN]];
+ ugrid.innerHTML=ids.map(id=>{
+  const c=D0[id],k=mxKey(c.mx),tg=MXL[k];
+  let s=`<article class="uc" id="u-${id}" data-mx="${k}"><header><h3>${esc(c.ad||cname(id))}</h3><span class="tag ${tg[1]}">${id==='MEX'?'Biz':tg[0]}</span></header>`;
+  const sub=[c.simAd,c.baskent?'Başkent '+c.baskent:''].filter(Boolean).map(esc).join(' · ');
+  if(sub)s+=`<p class="sub">${sub}</p>`;
+  if(c.ozet)s+=`<p>${esc(c.ozet)}</p>`;
+  if(c.mxNot&&id!=='MEX')s+=`<p class="mxn"><b>Meksika için:</b> ${esc(c.mxNot)}</p>`;
+  for(const [f,t,open,fn] of SEC){const a=L(c[f]);if(!a.length)continue;s+=`<details${open?' open':''}><summary>${t}<b>${a.length}</b></summary><ul${f==='envanter'?' class="kv"':''}>${a.map(fn).join('')}</ul></details>`;}
+  s+=`<button class="go" type="button" data-map="${id}">Haritada göster</button></article>`;
+  return s;
+ }).join('');
+ ugrid.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(b)showOnMap(b.dataset.map);});
+ const fb=document.querySelectorAll('#ufilt button');
+ for(const b of fb)b.addEventListener('click',()=>{for(const o of fb)o.setAttribute('aria-pressed',o===b);const f=b.dataset.f;for(const a of ugrid.querySelectorAll('.uc'))a.hidden=!(f==='all'||a.dataset.mx===f||a.id==='u-MEX');});
+}
 
 /* ---------- dünya ittifak haritası ---------- */
 makeMap(document.getElementById('mWorld'),{
