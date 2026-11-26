@@ -252,7 +252,7 @@ table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
   <h2>Harekât alanı: Fort Bliss ile Fort Hood'un arasından geçiyoruz</h2>
   <div class="ctl">
    <div class="grp" id="views"><span>Görünüm</span>
-    <button data-v="all" aria-pressed="true">Tüm cephe</button><button data-v="west" aria-pressed="false">Batı</button><button data-v="center" aria-pressed="false">Orta</button><button data-v="east" aria-pressed="false">Doğu (ana taarruz)</button>
+    <button data-v="usa" aria-pressed="false">Tüm ABD</button><button data-v="all" aria-pressed="true">Tüm cephe</button><button data-v="west" aria-pressed="false">Batı</button><button data-v="center" aria-pressed="false">Orta</button><button data-v="east" aria-pressed="false">Doğu (ana taarruz)</button>
    </div>
    <div class="grp" id="layers"><span>Katmanlar</span>
     <button data-l="ter" aria-pressed="true">Arazi</button><button data-l="riv" aria-pressed="true">Nehirler</button><button data-l="rd" aria-pressed="true">Yollar</button><button data-l="us" aria-pressed="true">ABD</button><button data-l="ax" aria-pressed="true">Taarruz</button><button data-l="pl" aria-pressed="true">Faz hatları</button><button data-l="an" aria-pressed="true">Çizimler</button>
@@ -286,6 +286,7 @@ table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
     <li><span><b>COYOTE</b> San Luis Río Colorado'dan Yuma ve Colorado köprülerine (H4).</span></li>
     <li><span><b>PUMA</b> baskın: Ojinaga, Presidio, Marfa üzerinden Van Horn'da I-10 ve demiryolunu keser (H5).</span></li>
     <li><span><b>ESPEJO</b> Tijuana'da aldatma; El Paso'da tespit. İkisi de ABD'nin en güçlü birliklerini yerinde tutar.</span></li>
+    <li><span><b>Tüm ABD</b> görünümü: büyük ABD üsleri, ana otoyollar ve sınıra beklenen takviye yolları (kırmızı kesikli). Kanada simülasyonda 51. eyalet olduğu için ABD renginde.</span></li>
    </ul>
   </div>
   <div>
@@ -882,36 +883,76 @@ const PL_N=[[-101.0,29.48],[-100.5,29.85]].concat(NUECES);
 const PL_G=[[-106.6,32.37],[-108.2,32.37]].concat(GILA);
 const BAL=[[-100.9,29.35],[-99.8,29.3],[-98.9,29.5],[-98.4,29.65],[-97.95,30.15],[-97.7,30.5],[-97.35,31.1],[-97.1,31.6]];
 const INS=[[-100.95,29.25],[-99.6,29.1],[-98.6,28.75],[-97.55,28.2],[-97.25,26.05],[-98.3,26.15],[-99.2,26.65],[-100.1,27.9],[-100.6,28.7]];
-const VIEWS={all:[-119.3,35.3,-94.6,24.9],west:[-117.6,34.0,-108.2,30.3],center:[-107.6,32.3,-101.9,28.7],east:[-101.7,31.6,-96.3,25.5]};
+const VIEWS={usa:[-127,51.5,-66,23.5],all:[-119.3,35.3,-94.6,24.9],west:[-117.6,34.0,-108.2,30.3],center:[-107.6,32.3,-101.9,28.7],east:[-101.7,31.6,-96.3,25.5]};
 let view=window.innerWidth<600?'east':'all';
 
-function theaterLayers({P,path,lvl,h}){
+/* ---------- Tüm ABD görünümü ---------- */
+const US_CITIES=[
+ ['Seattle',-122.33,47.61,'e',0],['Portland',-122.68,45.52,'e',1],['San Francisco',-122.42,37.77,'e',0],['Sacramento',-121.49,38.58,'e',1],['Los Angeles',-118.24,34.05,'w',0],['San Diego',-117.16,32.72,'w',1],['Las Vegas',-115.14,36.17,'e',1],['Salt Lake City',-111.89,40.76,'e',0],['Phoenix',-112.07,33.45,'w',0],['Denver',-104.99,39.74,'w',0],['El Paso',-106.49,31.76,'w',1],['Albuquerque',-106.65,35.08,'w',1],['Dallas',-96.8,32.78,'w',0],['Houston',-95.37,29.76,'e',0],['San Antonio',-98.49,29.42,'w',1],['Oklahoma City',-97.52,35.47,'w',1],['Kansas City',-94.58,39.1,'e',1],['Omaha',-95.94,41.26,'w',1],['Minneapolis',-93.27,44.98,'e',0],['Chicago',-87.63,41.88,'e',0],['Detroit',-83.05,42.33,'e',1],['St. Louis',-90.2,38.63,'e',1],['Memphis',-90.05,35.15,'w',1],['Nashville',-86.78,36.16,'e',1],['New Orleans',-90.07,29.95,'s',0],['Atlanta',-84.39,33.75,'e',0],['Miami',-80.19,25.76,'e',0],['Tampa',-82.46,27.95,'w',1],['Jacksonville',-81.66,30.33,'e',1],['Charlotte',-80.84,35.23,'w',1],['New York',-74.0,40.71,'e',0],['Boston',-71.06,42.36,'e',0],['Philadelphia',-75.17,39.95,'e',1],['Monterrey',-100.32,25.69,'s',0]
+];
+const US_BASES=[
+ ['Fort Bragg (XVIII Kolordu, 82. Hava İndirme)',-79.0,35.14,'s',0],['Camp Lejeune (II MEF)',-77.35,34.68,'e',1],['Norfolk (Atlantik Filosu)',-76.3,36.95,'e',0],['Fort Campbell (101. Hava Hücum)',-87.47,36.66,'n',0],['Fort Stewart (3. Piyade)',-81.6,31.87,'w',1],['Kings Bay (stratejik denizaltı)',-81.53,30.8,'e',1],['Fort Riley (1. Piyade)',-96.81,39.06,'n',0],['Fort Carson (4. Piyade), NORTHCOM',-104.79,38.74,'w',0],['JBLM (I. Kolordu)',-122.58,47.1,'w',0],['Fort Drum (10. Dağ)',-75.76,44.05,'e',1],['Fort Polk',-93.2,31.05,'e',1],['Barksdale (B-52)',-93.66,32.5,'e',1],['Whiteman (B-2)',-93.55,38.73,'s',1],['Minot (B-52, füze)',-101.35,48.42,'e',1],['Offutt (STRATCOM)',-95.91,41.12,'e',1],['Nellis',-115.03,36.24,'w',1],['Eglin',-86.53,30.48,'s',1],['Fort Hood (III. Kolordu)',-97.78,31.14,'e',0],['Fort Bliss (1. Zırhlı)',-106.4,31.82,'e',0],['Pendleton (I MEF)',-117.42,33.38,'w',0],['NB San Diego (Pasifik Filosu)',-117.13,32.68,'w',1]
+];
+const US_ROADS=[
+ ['I-5',[[-117.16,32.72],[-118.24,34.05],[-119.02,35.37],[-121.49,38.58],[-122.39,40.59],[-123.09,44.05],[-122.68,45.52],[-122.33,47.61],[-122.75,49.0]],[-121.9,40.0]],
+ ['I-10',[[-118.24,34.05],[-116.55,33.83],[-114.6,33.61],[-112.07,33.45],[-110.97,32.22],[-108.71,32.35],[-106.49,31.76],[-104.83,31.04],[-102.88,30.89],[-99.77,30.49],[-98.49,29.42],[-95.37,29.76],[-93.2,30.23],[-91.15,30.45],[-90.07,29.95],[-88.04,30.69],[-84.28,30.44],[-81.66,30.33]],[-86.2,30.55]],
+ ['I-20',[[-104.2,31.06],[-102.08,32.0],[-99.73,32.45],[-97.33,32.75],[-96.8,32.78],[-93.75,32.53],[-90.18,32.3],[-86.8,33.52],[-84.39,33.75],[-81.03,34.0],[-79.76,34.2]],[-88.5,32.95]],
+ ['I-25',[[-106.78,32.31],[-106.65,35.08],[-105.94,35.69],[-104.61,38.25],[-104.82,38.83],[-104.99,39.74],[-104.82,41.14],[-106.31,42.87],[-106.7,44.35]],[-105.2,37.0]],
+ ['I-35',[[-99.49,27.53],[-98.49,29.42],[-97.74,30.27],[-97.15,31.55],[-97.2,32.75],[-97.52,35.47],[-97.34,37.69],[-94.58,39.1],[-93.61,41.59],[-93.27,44.98],[-92.1,46.79]],[-97.4,36.6]],
+ ['I-40',[[-117.02,34.9],[-114.05,35.19],[-111.65,35.2],[-106.65,35.08],[-101.83,35.22],[-97.52,35.47],[-94.4,35.39],[-92.29,34.75],[-90.05,35.15],[-86.78,36.16],[-83.92,35.96],[-82.55,35.6],[-80.24,36.1],[-78.64,35.78],[-77.94,34.23]],[-109.0,35.15]],
+ ['I-70',[[-112.58,38.6],[-108.55,39.06],[-104.99,39.74],[-97.61,38.84],[-95.68,39.05],[-94.58,39.1],[-92.33,38.95],[-90.2,38.63],[-86.16,39.77],[-82.99,39.96],[-80.0,40.1],[-76.61,39.29]],[-101.3,39.3]],
+ ['I-80',[[-122.42,37.77],[-121.49,38.58],[-119.81,39.53],[-117.74,40.97],[-111.89,40.76],[-109.2,41.59],[-104.82,41.14],[-100.77,41.12],[-95.94,41.26],[-93.61,41.59],[-90.58,41.52],[-87.63,41.88],[-83.54,41.66],[-81.69,41.5],[-77.0,41.1],[-74.0,40.71]],[-114.6,40.9]],
+ ['I-90',[[-122.33,47.61],[-117.43,47.66],[-113.99,46.87],[-108.5,45.78],[-103.23,44.08],[-96.73,43.55],[-89.4,43.07],[-87.63,41.88],[-81.69,41.5],[-78.88,42.89],[-73.76,42.65],[-71.06,42.36]],[-106.0,45.1]],
+ ['I-95',[[-80.19,25.76],[-80.05,26.71],[-81.66,30.33],[-81.1,32.08],[-79.76,34.2],[-77.44,37.54],[-77.04,38.9],[-76.61,39.29],[-75.17,39.95],[-74.0,40.71],[-72.93,41.31],[-71.41,41.82],[-71.06,42.36],[-70.26,43.66]],[-78.6,36.0]]
+];
+const US_FLOWS=[
+ ['1. Piyade, I-35 ile',[[-96.81,39.06],[-97.3,37.7],[-97.5,35.5],[-97.1,33.2],[-97.5,31.6]],[-97.4,36.3],'e'],
+ ['4. Piyade, I-25 ile',[[-104.79,38.74],[-104.6,37.2],[-105.9,35.6],[-106.7,34.0],[-106.5,32.4]],[-105.6,36.6],'w'],
+ ['Fort Polk ve Barksdale',[[-93.5,31.8],[-94.6,30.8],[-96.4,30.0],[-97.9,29.6]],[-94.7,31.2],'e'],
+ ['82. Hava İndirme, hava köprüsü',[[-79.0,35.14],[-85.0,33.6],[-91.5,31.6],[-97.4,30.1]],[-85.5,32.8],'s'],
+ ['Atlantik Filosu Körfez\'e',[[-76.3,36.95],[-75.2,33.0],[-79.4,26.6],[-82.8,24.2],[-88.6,26.2],[-94.2,27.0]],[-75.6,31.5],'e'],
+ ['I. Kolordu, I-5 ile',[[-122.58,47.1],[-122.8,45.4],[-122.4,42.2],[-121.6,38.7],[-119.3,35.6],[-118.4,34.3]],[-123.0,43.0],'w']
+];
+function usaLayers(P,path,lvl,h){
  const sh=p=>p<=lvl;
+ let rd='',us='',cit='';
+ for(const [n,c,lp] of US_ROADS){rd+=`<path class="rd" d="${path(LS(c))||''}"/>`;if(lp&&sh(1)){const p=P(lp);if(p){const w=n.length*7.5+10;rd+=`<g class="sh"><rect x="${R(p[0]-w/2)}" y="${R(p[1]-9)}" width="${w}" height="18" rx="3"/><text x="${R(p[0])}" y="${R(p[1]+4.5)}" text-anchor="middle">${n}</text></g>`;}}}
+ for(const [n,c,lp,d] of US_FLOWS){us+=h.arrow(c,3.5,'hx','6 4');if(sh(1))us+=h.T(lp,n,d,'hl');}
+ for(const [n,lo,la,d,p] of US_BASES){us+=h.dia([lo,la]);if(sh(p))us+=h.T([lo,la],lvl>=1?n:n.split(' (')[0],d,'hl');}
+ for(const [n,lo,la,d,p] of US_CITIES){if(!sh(p))continue;cit+=h.dot([lo,la],p===0?3.4:2.6)+h.T([lo,la],n,d,'lb');}
+ cit+=h.star([-77.04,38.9])+h.T([-77.04,38.9],'Washington','w','pll');
+ cit+=h.T([-108.5,44.6],'ABD','c','cn')+h.T([-104,27.2],'MEKSİKA','c','cn')+h.T([-98,50.4],'ESKİ KANADA (51. EYALET)','c','cn');
+ return {rd,us,cit};
+}
+
+function theaterLayers({P,path,lvl,h}){
+ const sh=p=>p<=lvl,U=view==='usa';
  let ter='',riv='',rd='',pl='',us='',ax='',top='';
- for(const [t,name,ring,lp,pr] of ZONES){const g=poly(ring);const d=path(g);if(!d)continue;ter+=`<path class="zb" d="${d}"/><path class="z-${t}" d="${d}"/>`;if(name&&lp&&sh(pr))top+=h.T(lp,name,'c','tr');}
+ for(const [t,name,ring,lp,pr] of ZONES){const g=poly(ring);const d=path(g);if(!d)continue;ter+=`<path class="zb" d="${d}"/><path class="z-${t}" d="${d}"/>`;if(!U&&name&&lp&&sh(pr))top+=h.T(lp,name,'c','tr');}
  for(const r of RIVERS)riv+=`<path class="riv" d="${path(LS(r))||''}"/>`;
  for(const [c,t,dd,p] of RIVLBL)if(sh(p))riv+=h.T(c,t,dd,'sl');
  for(const [n,c,lp] of ROADS){rd+=`<path class="rd" d="${path(LS(c))||''}"/>`;if(lp&&sh(n.length>3?1:2)){const p=P(lp);if(p){const w=n.length*7.5+10;rd+=`<g class="sh"><rect x="${R(p[0]-w/2)}" y="${R(p[1]-9)}" width="${w}" height="18" rx="3"/><text x="${R(p[0])}" y="${R(p[1]+4.5)}" text-anchor="middle">${n}</text></g>`;}}}
  if(stateMesh)rd=`<path class="st" d="${path(stateMesh)||''}"/>`+rd;
  pl+=`<path class="ins" d="${path(poly(INS))||''}"/>`;
- if(sh(2))pl+=h.T([-100.2,27.55],'İç destek ağı','w','al');
+ if(!U&&sh(2))pl+=h.T([-100.2,27.55],'İç destek ağı','w','al');
  pl+=`<path class="bal" d="${path(LS(BAL))||''}"/>`;
  pl+=`<path class="pl" d="${path(LS(PL_N))||''}"/><path class="pl" d="${path(LS(PL_G))||''}"/>`;
  const pn=h.pts(PL_N);for(const [x,y,ux,uy] of resample(pn,15)){const cx=x+uy*7,cy=y-ux*7;pl+=`<path class="obs" d="M${R(cx-3)},${R(cy-3)}l6,6m0,-6l-6,6"/>`;}
- pl+=h.T([-100.4,29.95],'FH NUECES','n','pll')+h.T([-113.4,33.0],'FH GİLA','n','pll');
- if(sh(3))pl+=h.T([-98.95,29.6],'Balcones kayalığı','n','tr');
- if(sh(2))pl+=h.T([-109.6,31.33],'Güçlendirilmiş sur hattı','s','al');
- for(const [n,lo,la,d,p] of BASES){us+=h.dia([lo,la]);if(n&&sh(p))us+=h.T([lo,la],n,d,'hl');}
- for(const [n,c,w,lp,d,p] of HOSTILE){us+=h.arrow(c,w,'hx','6 4');if(sh(p))us+=h.T(lp,n,d,'hl');}
- const ep=P([-106.42,31.8]);if(ep)ax+=`<circle cx="${R(ep[0])}" cy="${R(ep[1])}" r="20" class="ringh" style="stroke:var(--fr)"/>`;
- ax+=h.T([-106.42,31.36],'TESPİT','s','al');
+ if(!U)pl+=h.T([-100.4,29.95],'FH NUECES','n','pll')+h.T([-113.4,33.0],'FH GİLA','n','pll');
+ if(!U&&sh(3))pl+=h.T([-98.95,29.6],'Balcones kayalığı','n','tr');
+ if(!U&&sh(2))pl+=h.T([-109.6,31.33],'Güçlendirilmiş sur hattı','s','al');
+ if(!U)for(const [n,lo,la,d,p] of BASES){us+=h.dia([lo,la]);if(n&&sh(p))us+=h.T([lo,la],n,d,'hl');}
+ for(const [n,c,w,lp,d,p] of HOSTILE){us+=h.arrow(c,w,'hx','6 4');if(!U&&sh(p))us+=h.T(lp,n,d,'hl');}
+ const ep=U?null:P([-106.42,31.8]);if(ep)ax+=`<circle cx="${R(ep[0])}" cy="${R(ep[1])}" r="20" class="ringh" style="stroke:var(--fr)"/>`;
+ if(!U)ax+=h.T([-106.42,31.36],'TESPİT','s','al');
  for(const [n,c,w,dash] of AXES){ax+=h.arrow(c,w,'ax',dash);}
- for(const [n,c,w,dash,lp,d,obj] of AXES){if(n&&lp&&sh(1))ax+=h.T(lp,n,d,'al');if(obj&&sh(2))ax+=h.tag(c[c.length-1],obj,'obj');}
- for(const [c,e,n,d,p] of UNITS){ax+=h.unit(c,e);if(sh(p))ax+=h.T([c[0]+(d==='e'?0.12:-0.12),c[1]],n,d,'al');}
+ if(!U)for(const [n,c,w,dash,lp,d,obj] of AXES){if(n&&lp&&sh(1))ax+=h.T(lp,n,d,'al');if(obj&&sh(2))ax+=h.tag(c[c.length-1],obj,'obj');}
+ if(!U)for(const [c,e,n,d,p] of UNITS){ax+=h.unit(c,e);if(sh(p))ax+=h.T([c[0]+(d==='e'?0.12:-0.12),c[1]],n,d,'al');}
  ax+=h.star([-100.32,25.69]);
- for(const [n,lo,la] of CORR){const p=P([lo,la]);if(p)ax+=`<g class="cor"><circle cx="${R(p[0])}" cy="${R(p[1])}" r="9"/><text x="${R(p[0])}" y="${R(p[1]+4.5)}" text-anchor="middle">${n}</text></g>`;}
- let cit='';for(const [n,lo,la,d,p] of CITIES){if(!sh(p))continue;cit+=h.dot([lo,la],p===1?3.4:2.6)+h.T([lo,la],n,d,'lb');}
- if(sh(1))cit+=h.T([-104.6,34.35],'ABD','c','cn')+h.T([-106.6,30.3],'MEKSİKA','c','cn');
+ if(!U)for(const [n,lo,la] of CORR){const p=P([lo,la]);if(p)ax+=`<g class="cor"><circle cx="${R(p[0])}" cy="${R(p[1])}" r="9"/><text x="${R(p[0])}" y="${R(p[1]+4.5)}" text-anchor="middle">${n}</text></g>`;}
+ let cit='';if(!U)for(const [n,lo,la,d,p] of CITIES){if(!sh(p))continue;cit+=h.dot([lo,la],p===1?3.4:2.6)+h.T([lo,la],n,d,'lb');}
+ if(view==='usa'){const u=usaLayers(P,path,lvl,h);rd+=u.rd;us+=u.us;cit=u.cit+cit;}
+ else if(sh(1))cit+=h.T([-104.6,34.35],'ABD','c','cn')+h.T([-106.6,30.3],'MEKSİKA','c','cn');
  return `<g class="L-ter">${ter}</g><path class="bmx" d="${path(mxMesh)||''}"/><g class="L-riv">${riv}</g><g class="L-rd">${rd}</g><g class="L-pl">${pl}</g><g class="L-ter">${top}</g>${cit}<g class="L-us">${us}</g><g class="L-ax">${ax}</g>`;
 }
 const elT=document.getElementById('mTheater');
@@ -919,10 +960,10 @@ const svgT=elT.querySelector('svg');
 let zt=d3.zoomIdentity,renderedZ=d3.zoomIdentity,zTimer=0,projT=null;
 let tool='pan',color='fr',width=5,dashed=false;
 const drawT=makeMap(elT,{
- proj:()=>{const v=VIEWS[view];return d3.geoConicConformal().parallels([27,34]).rotate([-(v[0]+v[2])/2,0]);},
+ proj:()=>{const v=VIEWS[view];return d3.geoConicConformal().parallels(view==='usa'?[33,45]:[27,34]).rotate([-(v[0]+v[2])/2,0]);},
  fit:()=>{const v=VIEWS[view];return box(v[0],v[1],v[2],v[3]);},
  get center(){const v=VIEWS[view];return [(v[0]+v[2])/2,(v[1]+v[3])/2];},
- cls:f=>f.id==='MEX'?'k-co2':f.id==='USA'?'k-us':'k-ot',
+ cls:f=>f.id==='MEX'?'k-co2':(f.id==='USA'||f.id==='CAN')?'k-us':'k-ot',
  zoom:()=>zt,
  wrap:s=>`<g id="tView">${s}<g id="tAnn"></g></g><g id="tTmp"></g>`,
  onDraw:p=>{projT=p;renderedZ=zt;renderAnn();},
