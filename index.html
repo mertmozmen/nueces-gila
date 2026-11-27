@@ -85,7 +85,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .mode-draw svg{cursor:crosshair}
 .zbtn{position:absolute;top:10px;right:max(10px,4vw);display:flex;gap:6px;z-index:2}
 .zbtn button{min-width:44px;min-height:44px;background:var(--bg);font-size:20px}
-.zbtn button#zreset{font-size:15px}
+.zbtn button#zreset,.zbtn button#zworld{font-size:15px}
 .sw{width:40px;padding:0;background:var(--c)!important;border-color:var(--rule)!important}
 .sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
 .tin{position:absolute;z-index:3;font:600 16px Barlow,sans-serif;padding:6px 8px;border:2px solid var(--fr);border-radius:4px;background:var(--bg);color:var(--ink);width:190px}
@@ -320,7 +320,7 @@ table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{d
   <div id="impP" class="imp" hidden><label for="impT" class="small">Arkadaşının kopyaladığı çizim metnini buraya yapıştır:</label><textarea id="impT" rows="3"></textarea><div class="grp"><button id="impGo">Çizimleri ekle</button><span id="impMsg" class="small muted" aria-live="polite"></span></div></div>
  </div>
 </section>
-<div class="fig theater" id="mTheater" aria-label="ABD-Meksika sınır bölgesi harekât haritası; üzerine çizim yapılabilir"><svg></svg><div class="zbtn"><button id="zin" aria-label="Yakınlaştır">+</button><button id="zout" aria-label="Uzaklaştır">−</button><button id="zreset">Sıfırla</button></div><div id="cardT" class="mcard" hidden aria-live="polite"></div><input id="tinput" class="tin" type="text" maxlength="80" placeholder="Yaz, Enter" hidden></div>
+<div class="fig theater" id="mTheater" aria-label="ABD-Meksika sınır bölgesi harekât haritası; üzerine çizim yapılabilir"><svg></svg><div class="zbtn"><button id="zin" aria-label="Yakınlaştır">+</button><button id="zout" aria-label="Uzaklaştır">−</button><button id="zreset">Sıfırla</button><button id="zworld" aria-label="Tüm dünyayı göster">Dünya</button></div><div id="cardT" class="mcard" hidden aria-live="polite"></div><input id="tinput" class="tin" type="text" maxlength="80" placeholder="Yaz, Enter" hidden></div>
 <section class="band" style="padding-top:8px">
  <div class="wrap legend">
   <div>
@@ -1127,15 +1127,49 @@ const drawT=makeMap(elT,{
  onDraw:p=>{projT=p;renderedZ=zt;renderAnn();},
  layers:a=>GLOBAL.has(view)?globalLayers(a):theaterLayers(a)
 });
-const zoomB=d3.zoom().scaleExtent([0.6,16])
+/* Bölge görünümleri ~80 derece genişliğe kadar uzaklaşır; sınıra gelince harita aynı merkez ve ölçekle dünya görünümüne geçer, oradan tüm ülkeler görünene kadar küçülür. */
+const minK=v=>{if(v==='world')return .6;const b=VIEWS[v];return Math.min(.6,Math.max(.05,(b[2]-b[0])/80));};
+let hopT=0;
+const zoomB=d3.zoom().scaleExtent([minK(view),16]).extent(()=>[[0,0],[elT.clientWidth,elT.clientHeight]])
  .filter(ev=>ev.type==='wheel'?(ev.ctrlKey||ev.metaKey):(tool==='pan'&&!ev.button))
- .on('zoom',ev=>{zt=ev.transform;const g=document.getElementById('tView');if(g){const r=zt.k/renderedZ.k;g.setAttribute('transform',`translate(${R(zt.x-renderedZ.x*r)},${R(zt.y-renderedZ.y*r)}) scale(${r})`);}clearTimeout(zTimer);zTimer=setTimeout(drawT,170);});
+ .on('zoom',ev=>{zt=ev.transform;const g=document.getElementById('tView');if(g){const r=zt.k/renderedZ.k;g.setAttribute('transform',`translate(${R(zt.x-renderedZ.x*r)},${R(zt.y-renderedZ.y*r)}) scale(${r})`);}clearTimeout(zTimer);zTimer=setTimeout(drawT,170);})
+ .on('end',()=>{if(view!=='world'&&zt.k<=minK(view)*1.01){clearTimeout(hopT);hopT=setTimeout(hopWorld,0);}});
+/* Dünya görünümünde harita ekrandan kaçmaz: ekrandan küçükse ortalanır, büyükse kenarı ekranın içine girmez. */
+const defC=zoomB.constrain();let sphB=null;
+const sphBounds=(W,H)=>{if(!sphB||sphB.W!==W||sphB.H!==H){const p=VP.world().fitExtent([[10,10],[W-10,H-10]],{type:'Sphere'});sphB={W,H,b:d3.geoPath(p).bounds({type:'Sphere'})};}return sphB.b;};
+const fitAxis=(t,lo,hi,V,k)=>{const a=lo*k+t,b=hi*k+t;if(b-a<=V)return (V-(lo+hi)*k)/2;if(a>0)return -lo*k;if(b<V)return V-hi*k;return t;};
+zoomB.constrain((t,e,te)=>{
+ if(view!=='world')return defC(t,e,te);
+ const W=e[1][0]-e[0][0],H=e[1][1]-e[0][1];if(!W||!H)return t;
+ const [[x0,y0],[x1,y1]]=sphBounds(W,H);
+ const x=fitAxis(t.x,x0,x1,W,t.k),y=fitAxis(t.y,y0,y1,H,t.k);
+ return x===t.x&&y===t.y?t:d3.zoomIdentity.translate(x,y).scale(t.k);
+});
 d3.select(svgT).call(zoomB).on('dblclick.zoom',null);
+svgT.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)e.preventDefault();},{passive:false});
 const resetZoom=()=>d3.select(svgT).call(zoomB.transform,d3.zoomIdentity);
+const markView=v=>{for(const o of document.querySelectorAll('#views button'))o.setAttribute('aria-pressed',o.dataset.v===v);};
+function hopWorld(){
+ if(view==='world'||!projT)return;
+ const W=elT.clientWidth,H=elT.clientHeight;if(!W||!H)return;
+ const r=zt.k/renderedZ.k,ox=zt.x-renderedZ.x*r,oy=zt.y-renderedZ.y*r;
+ let c=projT.invert([(W/2-ox)/r,(H/2-oy)/r]);
+ if(!c||!isFinite(c[0])||!isFinite(c[1]))c=[-100,30];
+ c=[c[0],Math.max(-70,Math.min(75,c[1]))];
+ const pp=projT,a=pp(c),b=pp([c[0]+1,c[1]]);const kc=a&&b?Math.hypot(b[0]-a[0],b[1]-a[1])*r:0;
+ view='world';markView('world');zoomB.scaleExtent([minK('world'),16]);
+ const p=VP.world().fitExtent([[10,10],[W-10,H-10]],{type:'Sphere'});
+ const a2=p(c),b2=p([c[0]+1,c[1]]),k0=Math.hypot(b2[0]-a2[0],b2[1]-a2[1]);
+ const k=Math.max(minK('world'),Math.min(16,kc&&k0?kc/k0:1));
+ const t=zoomB.constrain()(d3.zoomIdentity.translate(W/2-a2[0]*k,H/2-a2[1]*k).scale(k),[[0,0],[W,H]],zoomB.translateExtent());
+ d3.select(svgT).call(zoomB.transform,t);
+ clearTimeout(zTimer);drawT();
+}
 document.getElementById('zin').addEventListener('click',()=>d3.select(svgT).transition().duration(250).call(zoomB.scaleBy,1.6));
 document.getElementById('zout').addEventListener('click',()=>d3.select(svgT).transition().duration(250).call(zoomB.scaleBy,1/1.6));
 document.getElementById('zreset').addEventListener('click',resetZoom);
-function setView(v){view=v;for(const o of document.querySelectorAll('#views button'))o.setAttribute('aria-pressed',o.dataset.v===v);resetZoom();drawT();}
+document.getElementById('zworld').addEventListener('click',()=>setView('world'));
+function setView(v){view=v;markView(v);zoomB.scaleExtent([minK(v),16]);resetZoom();drawT();}
 for(const b of document.querySelectorAll('#views button')){b.setAttribute('aria-pressed',b.dataset.v===view);b.addEventListener('click',()=>setView(b.dataset.v));}
 for(const b of document.querySelectorAll('#layers button'))b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);elT.classList.toggle('off-'+b.dataset.l,!on);});
 
@@ -1243,7 +1277,7 @@ function closeText(keep){if(tin.hidden)return;const v=tin.value.trim();tin.hidde
 tin.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();closeText(true);}else if(e.key==='Escape'){closeText(false);}});
 tin.addEventListener('blur',()=>{if(Date.now()-tinOpened<250){setTimeout(()=>tin.focus(),0);return;}closeText(true);});
 const HINT={
- pan:'Gezin: sürükleyerek kaydır. Yakınlaştırmak için sağ üstteki + ve − düğmeleri, Ctrl + tekerlek, trackpad\'de ya da telefonda iki parmak. Bir ülkeye dokununca simülasyon kartı ve o noktanın yükseltisi açılır.',
+ pan:'Gezin: sürükleyerek kaydır. Yakınlaştırmak için sağ üstteki + ve − düğmeleri, Ctrl + tekerlek, trackpad\'de ya da telefonda iki parmak. Uzaklaştırmaya devam edersen harita dünya görünümüne geçer; tek dokunuşla tüm ülkeler için sağ üstteki Dünya düğmesi. Bir ülkeye dokununca simülasyon kartı ve o noktanın yükseltisi açılır.',
  arrow:'Ok: basılı tutup çiz, bıraktığın yerde ok başı olur. Shift basılıyken düz çizer.',
  line:'Çizgi: basılı tutup çiz; savunma hattı, faz hattı, sınır için. Shift basılıyken düz çizer.',
  area:'Alan: basılı tutup bölgenin çevresini çiz; şekil kendiliğinden kapanır.',
